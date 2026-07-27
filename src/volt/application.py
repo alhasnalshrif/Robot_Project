@@ -39,7 +39,6 @@ def create_app(settings, components: dict, config_override: dict | None = None) 
         components.get('speech_recognizer'),
         components['record_audio'],
         components['transcribe'],
-        components['command_matcher'],
         components['ask_ai'],
         components['speak'],
         components['log_chat'],
@@ -60,9 +59,5 @@ def create_app(settings, components: dict, config_override: dict | None = None) 
     @app.route('/navigation')
     def navigation_page():
         return render_template('robot_navigation.html')
-
-    @app.route('/chat-admin')
-    def chat_admin_page():
-        return render_template('chat_admin.html')
 
     return app

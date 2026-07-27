@@ -80,7 +80,7 @@ Browser
                   │                   │                   │
             RobotManager          Speech services      QwenClient (optional)
                   │                   │                   │
-          BluetoothRobot       Vosk / Piper / OS     OpenAI-compatible API
+          BluetoothRobot   Faster-Whisper / Piper    OpenAI-compatible API
                   │
            ESP32 serial link or simulation
 ```
@@ -102,7 +102,7 @@ The ESP32 sketch currently delays ten seconds for outbound movement and two seco
 ### Text and voice chat
 
 1. The chat page submits text to `/api/chat`, or starts local microphone capture at `/trigger-local-record`.
-2. Voice capture uses 16 kHz mono PCM and stops after detected silence; both Vosk models transcribe the temporary WAV.
+2. Voice capture uses 16 kHz mono PCM and stops after detected silence; Faster-Whisper transcribes the temporary WAV with automatic language detection.
 3. Arabic characters choose the Arabic path; otherwise English is preferred.
 4. Qwen is called only when `QWEN_BASE_URL` and `QWEN_MODEL` are configured. The system prompt includes locations, active announcements, and recent session history.
 5. An AI response may contain strict JSON for an allowed tool. It is returned to the browser as `suggested_tool`; browser JavaScript asks the robot tool endpoint separately. The model cannot directly execute hardware operations.
@@ -123,7 +123,6 @@ If Qwen is unavailable, current chat behavior returns a bilingual configuration-
 
 | Table | Contents |
 | --- | --- |
-| `windows_commands` | Editable question/answer pairs; default Arabic and English identity questions |
 | `robot_settings` | Currently `voice_speed` (default `150`) |
 | `locations` | Name, spoken description, and an unused `password` column |
 | `robot_logs` | Task, requested location/user, state transition event, message, timestamp |
@@ -149,7 +148,6 @@ At initialization an `admin` account is created if missing, with `INITIAL_ADMIN_
 | `/` | Main landing page |
 | `/page2` | Robot chat |
 | `/navigation` | Robot location/navigation console |
-| `/chat-admin` | Editable chat commands and voice speed |
 | `/department-portal` | Public department portal |
 | `/portal-courses`, `/portal-faculty` | Public materials/faculty pages |
 | `/portal-login`, `/portal-dashboard` | Role-based portal login/dashboard |
@@ -191,7 +189,7 @@ The application loads `.env` from the project root. Important settings are:
 | `SECRET_KEY` | random per launch | Flask session signing key |
 | `ROBOT_PORT` | `COM4` on Windows; otherwise unset | Serial port; unset enables simulation |
 | `ROBOT_DB_PATH`, `PORTAL_DB_PATH` | `data/*.db` | SQLite storage locations |
-| `VOSK_EN_MODEL`, `VOSK_AR_MODEL` | `assets/models/vosk-model-*` | Speech-recognition model directories |
+| `WHISPER_MODEL` | `small` | Faster-Whisper local model name or path |
 | `PIPER_AR_MODEL`, `PIPER_EN_MODEL` | `assets/models/models/*.onnx` | Local Piper voice models |
 | `AR_TTS_ENGINE`, `AR_SYSTEM_VOICE` | `system`, `Majed` | macOS Arabic voice preference |
 | `VOICE_MAX_RECORD_SECONDS`, `VOICE_SILENCE_SECONDS` | `8`, `0.7` | Voice-capture limits |
@@ -240,7 +238,7 @@ Positive design choices include repository isolation, a testable Flask factory, 
 
 ### Maintainability and operational improvements
 
-4. **Make the intended chat mode explicit.** `conversation_service.match_command` and editable `windows_commands` are implemented and tested but currently unused in `answer_text`, whose docstring says Qwen is primary. Either use local matching before/when Qwen is unavailable, or remove/rename the dormant administration UI to avoid misleading operators.
+4. **Keep local navigation deterministic.** Intent parsing and safety validation run before the optional Qwen fallback so motion does not depend on a network response.
 5. **Replace ESP32 delay placeholders with non-blocking motor/navigation code.** The sketch’s `delay(10000)` prevents it from processing commands while moving and does not control hardware yet. Emit acknowledgements from actual completion conditions and document the physical safety/stop behavior.
 6. **Reconcile documentation paths.** `README.md` names Piper models under `assets/models/*.onnx`, but configuration and committed models use `assets/models/models/*.onnx`. It also links to `docs/RUNBOOK_AR.md` and `docs/IMPLEMENTATION_STATUS_AR.md`, which are not present in this checkout.
 7. **Separate generated/runtime data from source control.** The repository currently contains very large local models (~6.6 GB assets), captured audio, databases, logs, uploads, generated presentations, caches, and FFmpeg source. Add an explicit `.gitignore` and a setup/download script or release artifact strategy; retain only small required metadata where possible.
@@ -254,7 +252,7 @@ Positive design choices include repository isolation, a testable Flask factory, 
 | Startup | `app.py`, `src/volt/bootstrap.py`, `config.py`, `application.py` | Launcher, configuration, live dependency wiring, Flask factory |
 | Persistence | `database.py`, `repositories/robot_repository.py`, `repositories/portal_repository.py` | Schema initialization, migrations and all SQLite access |
 | Robot | `bluetooth_manager.py`, `robot/manager.py`, `robot/commands.py`, `routes/robot.py` | Link, simulation, task state machine, protocol and HTTP control |
-| Speech/AI | `speech/*.py`, `ai/*.py`, `services/conversation_service.py`, `routes/chat.py`, `prompts/*.md` | Recording, STT/TTS, language selection, Qwen integration, chat APIs |
+| Speech/AI | `speech/*.py`, `ai/*.py`, `services/intent_service.py`, `routes/chat.py`, `prompts/*.md` | Recording, STT/TTS, language selection, local intents, Qwen integration, chat APIs |
 | Portal | `routes/portal.py`, `templates/portal_*.html`, `templates/department_portal.html` | Login, role gating, announcement/material/grade/user workflows |
 | Web client | `templates/main.html`, `robot_chat.html`, `robot_navigation.html`, `chat_admin.html`, `static/css/*`, `static/js/robot_chat.js` | Page layout and browser requests |
 | Hardware | `hardware/esp32_code/esp32_code.ino` | Command acknowledgement demonstration firmware |

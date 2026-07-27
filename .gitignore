@@ -3,6 +3,9 @@
 __pycache__/
 *.py[cod]
 runtime/logs/
+runtime/outputs/
+data/*.db
+data/*.db-*
 *.db-journal
 local_pure_voice.wav
 runtime/audio/
@@ -10,3 +13,8 @@ src/volt/static/uploads/*
 !src/volt/static/uploads/.gitkeep
 assets/models/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.DS_Store

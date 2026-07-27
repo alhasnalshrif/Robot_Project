@@ -15,7 +15,6 @@ from .robot.manager import RobotManager
 from .speech.piper_tts import LocalTTS
 from .speech.recorder import record_to_temp_wav
 from .speech.stt import FasterWhisperSTT, transcribe_wav
-from .services.conversation_service import match_command
 from .repositories.robot_repository import RobotRepository
 from .repositories.portal_repository import PortalRepository
 
@@ -73,13 +72,9 @@ local_tts = LocalTTS(
 qwen_client = QwenClient(settings.qwen_base_url, settings.qwen_api_key, settings.qwen_model, settings.qwen_timeout)
 
 whisper_recognizer = FasterWhisperSTT(
-    settings.whisper_model, cpu_threads=settings.whisper_cpu_threads
+    settings.whisper_model, cpu_threads=settings.whisper_cpu_threads,
+    noise_reduction=settings.enable_noise_reduction,
 )
-
-
-def python_speak_online_gtts(text, lang):
-    """Compatibility wrapper: VOLT now always speaks locally."""
-    python_speak_pure_offline(text, lang)
 
 
 def python_speak_pure_offline(text, lang):
@@ -179,7 +174,6 @@ app = create_app(settings, {
         silence_seconds=settings.voice_silence_seconds,
     ),
     'transcribe': transcribe_wav,
-    'command_matcher': match_command,
     'ask_ai': ask_qwen_fallback,
     'speak': python_speak_pure_offline,
     'log_chat': log_chat_message,

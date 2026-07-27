@@ -9,7 +9,6 @@ def build_robot_db(path):
         conn.executescript('''
             CREATE TABLE locations (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, description TEXT, password TEXT);
             CREATE TABLE robot_settings (key TEXT PRIMARY KEY, value TEXT);
-            CREATE TABLE windows_commands (id INTEGER PRIMARY KEY AUTOINCREMENT, question TEXT UNIQUE, answer TEXT);
         ''')
 
 
@@ -26,10 +25,6 @@ def test_repository_crud(tmp_path):
     repository.set_voice_speed(175)
     assert repository.get_voice_speed() == 175
 
-    repository.save_command('who are you', 'I am VOLT')
-    command = repository.list_commands()[0]
-    assert command['answer'] == 'I am VOLT'
-    assert repository.delete_command(command['id'])
     assert repository.delete_location(location_id)
 
 

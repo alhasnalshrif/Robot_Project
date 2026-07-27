@@ -3,15 +3,22 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import re
 
 from rapidfuzz import fuzz, process
-
-from .conversation_service import normalize_text
 
 DOMAIN_VOCABULARY = ("معمل", "قاعة", "مدرج", "دكتور", "سكشن", "محاضرة", "مختبر", "روبوت")
 MOVE_WORDS = ("اذهب", "روح", "وديني", "خذني", "go", "move", "take me", "navigate")
 RETURN_WORDS = ("ارجع", "عودة", "القاعدة", "return", "go home", "home")
 STOP_WORDS = ("قف", "توقف", "stop", "emergency")
+
+ARABIC_NORMALIZATION = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ى": "ي", "ة": "ه"})
+
+
+def normalize_text(value: str) -> str:
+    value = value.lower().translate(ARABIC_NORMALIZATION)
+    value = re.sub(r"[\u064b-\u065f\u0670\u0640]", "", value)
+    return re.sub(r"\s+", " ", re.sub(r"[^\w\s]", " ", value)).strip()
 
 
 @dataclass(frozen=True)

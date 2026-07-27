@@ -17,7 +17,6 @@ def create_chat_blueprint(
     speech_recognizer,
     record_audio,
     transcribe,
-    command_matcher,
     ask_ai,
     speak,
     log_chat,
@@ -78,28 +77,11 @@ def create_chat_blueprint(
                 if language == 'ar' else
                 f'Arrived at {location["name"]}. Would you like me to wait here or return to the starting point?'
             )
-            started, task = robot_manager.start_move(location['id'], arrival, 'voice')
+            started, task = robot_manager.start_move(location['id'], arrival, 'voice', language)
             if started:
                 return (f'بدأت الحركة إلى {location["name"]}.' if language == 'ar' else f'Starting movement to {location["name"]}.'), None
             return task, None
         return '', None
-
-    @chat.route('/get-questions')
-    def get_questions():
-        return jsonify(repository.list_commands())
-
-    @chat.route('/save-settings', methods=['POST'])
-    def save_settings():
-        data = request.get_json(silent=True) or {}
-        question, answer = data.get('question', '').strip().lower(), data.get('answer', '').strip()
-        if question and answer:
-            repository.save_command(question, answer, data.get('id'))
-        return jsonify({'status': 'success'})
-
-    @chat.route('/delete-question/<int:question_id>', methods=['DELETE'])
-    def delete_question(question_id: int):
-        repository.delete_command(question_id)
-        return jsonify({'status': 'success'})
 
     @chat.route('/trigger-local-record', methods=['POST'])
     def trigger_local_record():

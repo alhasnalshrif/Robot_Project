@@ -30,6 +30,7 @@ class RobotTask:
     requested_by: str | None
     state: RobotState
     started_at: float
+    language: str = "en"
     ended_at: float | None = None
     error: str | None = None
 
@@ -48,11 +49,11 @@ class RobotManager:
         self.event_callback = event_callback
         self.auto_return = auto_return
 
-    def start_move(self, location_id: int, description: str, requested_by: str | None = None) -> tuple[bool, str]:
+    def start_move(self, location_id: int, description: str, requested_by: str | None = None, language: str = "en") -> tuple[bool, str]:
         with self._lock:
             if self.current_task and self.current_task.state not in {RobotState.IDLE, RobotState.ERROR, RobotState.CANCELLED}:
                 return False, "Robot is busy."
-            task = RobotTask(str(uuid4()), location_id, description, requested_by, RobotState.OUTBOUND, time.time())
+            task = RobotTask(str(uuid4()), location_id, description, requested_by, RobotState.OUTBOUND, time.time(), language)
             self.current_task = task
             self._cancel_requested = False
             self.current_thread = Thread(target=self._run_task, args=(task,), daemon=True, name=f"robot-task-{task.id}")
@@ -131,7 +132,7 @@ class RobotManager:
                 return
             self._set_state(task, RobotState.ARRIVED)
             self._set_state(task, RobotState.SPEAKING)
-            self.speak(task.description, "en")
+            self.speak(task.description, task.language)
             if not self.auto_return:
                 self._set_state(task, RobotState.ARRIVED)
                 return
