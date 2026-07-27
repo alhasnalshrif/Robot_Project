@@ -5,7 +5,7 @@
 
 Flask>=2.0
 faster-whisper
-deepfilternet
+# Optional: install DeepFilterNet manually on hosts with Rust/Cargo available.
 sounddevice
 scipy
 pyttsx3
@@ -18,6 +18,7 @@ psutil
 pypdf
 python-docx
 pytest
+pytest-cov
 
 #اختياري: بيُستخدم فقط في مسار استيراد ملفات Excel من لوحة الأدمن (/portal-import-excel)
 pandas

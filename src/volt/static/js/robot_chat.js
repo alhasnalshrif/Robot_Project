@@ -6,6 +6,9 @@ const sendButton = document.getElementById('send-button');
 const micButton = document.getElementById('mic-button');
 const voiceStatus = document.getElementById('voice-status');
 let recording = false;
+let mediaRecorder = null;
+let microphoneStream = null;
+let audioChunks = [];
 
 function escapeTime() { return new Date().toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'}); }
 function addMessage(role, text, pending = false) {
@@ -36,14 +39,38 @@ document.querySelectorAll('[data-prompt]').forEach(button => button.addEventList
 document.getElementById('new-chat').addEventListener('click', async () => { await fetch('/api/chat-history', {method:'DELETE'}); document.querySelectorAll('.message').forEach(item => item.remove()); welcome.classList.remove('hidden'); input.focus(); });
 document.getElementById('clear-history').addEventListener('click', () => document.getElementById('new-chat').click());
 async function recordVoice() {
-    if (recording) return; recording = true; setBusy(true); micButton.classList.add('listening'); voiceStatus.hidden = false;
+    if (recording && mediaRecorder) {
+        mediaRecorder.stop();
+        return;
+    }
+    recording = true; micButton.classList.add('listening'); voiceStatus.hidden = false;
     try {
-        voiceStatus.innerHTML = '<span></span> 🎤 Listening…';
-        const response = await fetch('/trigger-local-record', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({lang:'auto'})});
-        const data = await response.json(); if (!response.ok) throw new Error('Microphone request failed');
-        addMessage('user', data.user_said); addMessage('assistant', data.robot_answered);
-    } catch (error) { addMessage('assistant', 'I could not hear the microphone. Check macOS microphone permission.'); }
-    finally { recording = false; setBusy(false); micButton.classList.remove('listening'); voiceStatus.hidden = true; }
+        if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) throw new Error('Browser microphone recording is unavailable.');
+        microphoneStream = await navigator.mediaDevices.getUserMedia({audio: true});
+        audioChunks = [];
+        mediaRecorder = new MediaRecorder(microphoneStream);
+        mediaRecorder.ondataavailable = event => { if (event.data.size) audioChunks.push(event.data); };
+        mediaRecorder.onstop = async () => {
+            const mimeType = mediaRecorder.mimeType || 'audio/webm';
+            const audio = new Blob(audioChunks, {type: mimeType});
+            microphoneStream.getTracks().forEach(track => track.stop());
+            mediaRecorder = null; microphoneStream = null; recording = false;
+            micButton.classList.remove('listening'); setBusy(true);
+            voiceStatus.innerHTML = '<span></span> 📝 Recognizing…';
+            try {
+                const formData = new FormData(); formData.append('audio', audio, 'voice.webm');
+                const response = await fetch('/api/voice', {method: 'POST', body: formData});
+                const data = await response.json(); if (!response.ok) throw new Error(data.message || 'Speech recognition failed');
+                addMessage('user', data.user_said); addMessage('assistant', data.robot_answered);
+            } catch (error) { addMessage('assistant', `Microphone error: ${error.message}`); }
+            finally { setBusy(false); voiceStatus.hidden = true; }
+        };
+        voiceStatus.innerHTML = '<span></span> 🎤 Listening… click the microphone again when you finish.';
+        mediaRecorder.start();
+    } catch (error) {
+        recording = false; micButton.classList.remove('listening'); voiceStatus.hidden = true;
+        addMessage('assistant', `Microphone permission is required: ${error.message}`);
+    }
 }
 micButton.addEventListener('click', recordVoice);
 async function refreshRobotStatus() {

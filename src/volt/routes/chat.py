@@ -5,6 +5,8 @@ from __future__ import annotations
 import os
 import threading
 import time
+from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 from flask import Blueprint, jsonify, request
 
@@ -119,6 +121,24 @@ def create_chat_blueprint(repository, speech_recognizer, record_audio, transcrib
         return ('لا أستطيع الوصول إلى الذكاء الاصطناعي الآن، ولا توجد وثيقة محلية مطابقة.'
                 if language == 'ar' else 'The AI service is unavailable and no matching local document was found.'), language
 
+    def voice_response(text: str, language: str) -> dict:
+        """Complete one recognized utterance, regardless of its audio source."""
+        if not text:
+            return {'user_said': 'No clear audio detected', **respond('Please speak clearly near the microphone.', 'en')}
+        response, language = handle(text, language)
+        log_chat('user', text, language)
+        log_chat('assistant', response, language)
+        return {'user_said': text, **respond(response, language)}
+
+    def transcribe_audio(path: str) -> tuple[str, str]:
+        set_state(VoiceState.RECOGNIZING)
+        stt_started = time.monotonic()
+        transcript = transcribe(speech_recognizer, path)
+        if performance_metrics:
+            performance_metrics.record('stt', (time.monotonic() - stt_started) * 1000)
+        text = transcript if isinstance(transcript, str) else transcript.text
+        return text, detect_language(text, 'en') if isinstance(transcript, str) else transcript.language
+
     if event_bus:
         def on_robot_event(event):
             task = event.payload.get('task', {})
@@ -134,13 +154,7 @@ def create_chat_blueprint(repository, speech_recognizer, record_audio, transcrib
         try:
             set_state(VoiceState.LISTENING)
             filename = record_audio()
-            set_state(VoiceState.RECOGNIZING)
-            stt_started = time.monotonic()
-            transcript = transcribe(speech_recognizer, filename)
-            if performance_metrics:
-                performance_metrics.record('stt', (time.monotonic() - stt_started) * 1000)
-            text = transcript if isinstance(transcript, str) else transcript.text
-            language = detect_language(text, 'en') if isinstance(transcript, str) else transcript.language
+            text, language = transcribe_audio(filename)
         except Exception as error:
             logger.exception('Local voice capture/transcription failed')
             debug['error'] = str(error)
@@ -149,12 +163,30 @@ def create_chat_blueprint(repository, speech_recognizer, record_audio, transcrib
         finally:
             if filename and os.path.exists(filename):
                 os.remove(filename)
-        if not text:
-            return jsonify({'user_said': 'No clear audio detected', **respond('Please speak clearly near the microphone.', 'en')})
-        response, language = handle(text, language)
-        log_chat('user', text, language)
-        log_chat('assistant', response, language)
-        return jsonify({'user_said': text, **respond(response, language)})
+        return jsonify(voice_response(text, language))
+
+    @chat.route('/api/voice', methods=['POST'])
+    def browser_voice():
+        """Recognize a browser-recorded WebM/WAV clip without server microphone access."""
+        upload = request.files.get('audio')
+        if not upload or not upload.filename:
+            return jsonify({'status': 'error', 'message': 'Audio clip is required.'}), 400
+        suffix = Path(upload.filename).suffix or '.webm'
+        with NamedTemporaryFile(suffix=suffix, delete=False) as temporary:
+            filename = temporary.name
+        try:
+            set_state(VoiceState.LISTENING)
+            upload.save(filename)
+            text, language = transcribe_audio(filename)
+            return jsonify(voice_response(text, language))
+        except Exception as error:
+            logger.exception('Browser voice transcription failed')
+            debug['error'] = str(error)
+            set_state(VoiceState.ERROR)
+            return jsonify({'status': 'error', 'message': 'Could not process the microphone recording.'}), 500
+        finally:
+            if os.path.exists(filename):
+                os.remove(filename)
 
     @chat.route('/api/chat', methods=['POST'])
     def text_chat():
@@ -170,6 +202,12 @@ def create_chat_blueprint(repository, speech_recognizer, record_audio, transcrib
     @chat.route('/api/ai-status')
     def ai_status():
         return jsonify({'enabled': qwen_client.configured, 'model': qwen_client.model if qwen_client.configured else None})
+
+    @chat.route('/api/benchmark/report')
+    def benchmark_report():
+        return jsonify(performance_metrics.benchmark_report() if performance_metrics else {
+            'generated_at': time.time(), 'measurements': {}, 'summary': []
+        })
 
     @chat.route('/api/debug/ai')
     def ai_debug():
