@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>شؤون هيئة التدريس - القسم</title>
+    <style>
+        body { background-color: #131314; color: #fff; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 40px 20px; }
+        .container { max-width: 900px; margin: 0 auto; }
+        .doctor-card { background-color: #1a1a1c; border: 1px solid #333; border-right: 5px solid #4caf50; padding: 25px; border-radius: 12px; margin-bottom: 20px; display: flex; gap: 20px; align-items: flex-start; }
+        .doc-icon { font-size: 40px; background-color: #2b2b2e; padding: 15px; border-radius: 50%; }
+        .doc-info h2 { margin: 0 0 5px 0; color: #fff; }
+        .doc-info h4 { margin: 0 0 15px 0; color: #4caf50; font-weight: normal; }
+        .doc-info p { color: #ccc; font-size: 14px; line-height: 1.6; background-color: #222; padding: 10px; border-radius: 8px; }
+        .back-btn { color: #4caf50; text-decoration: none; font-weight: bold; font-size: 16px; margin-bottom: 20px; display: inline-block; }
+    </style>
+</head>
+<body dir="rtl">
+    <div class="container">
+        <a href="/department-portal" class="back-btn">→ العودة للبوابة الرئيسية</a>
+        <h1 style="border-bottom: 1px solid #333; padding-bottom: 15px;">👥 دليل أعضاء هيئة التدريس بالقسم</h1>
+
+        {% for doc in doctors %}
+        <div class="doctor-card">
+            <div class="doc-icon">👨‍🏫</div>
+            <div class="doc-info">
+                <h2>{{ doc.name }}</h2>
+                <h4>{{ doc.title }}</h4>
+                <p><strong>السيرة الذاتية:</strong><br> {{ doc.cv }}</p>
+                <div style="margin-top: 10px;">
+                    <strong style="color: #aaa; font-size: 13px;"> التخصص:</strong>
+                    {% for sch in doc.schedules %}
+                        <span style="display: inline-block; background-color: #2b2b2e; padding: 4px 10px; border-radius: 4px; font-size: 12px; margin-right: 5px; margin-top: 5px;">{{ sch }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <p style="text-align: center; color: #aaa;">لم يتم إضافة أعضاء هيئة التدريس لقاعدة البيانات بعد.</p>
+        {% endfor %}
+
+    </div>
+</body>
+</html>

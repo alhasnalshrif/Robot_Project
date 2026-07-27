@@ -1,0 +1,146 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<div style="text-align: left; direction: ltr;">
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <a href="/page2" style="color: var(--accent-blue); text-decoration: none; font-weight: bold; font-size: 15px;">← Back to Chat</a>
+    </div>
+
+    <h2 style="color: #fff; font-size: 18px; text-align: center; margin-bottom: 20px;">⚙️ Chat Admin Controls</h2>
+
+    <div id="admin-zone" style="background-color: #2b2b2e; border: 1px solid var(--accent-blue); border-radius: 12px; padding: 20px;">
+        
+        <div style="margin-bottom: 25px;">
+            <label style="display: block; font-size: 14px; margin-bottom: 10px; color: #fff;">🗣️ Robot Voice Speed: <span id="speed-val" style="color: var(--accent-blue); font-weight: bold;">150</span></label>
+            <input type="range" min="100" max="200" value="150" onchange="updateSpeed(this.value)" style="width: 100%; cursor: pointer;">
+        </div>
+
+        <h3 id="form-title" style="color: var(--accent-blue); font-size: 15px; margin-top: 0; border-bottom: 1px solid #444746; padding-bottom: 8px;">➕ Add Voice Command</h3>
+
+        <input type="hidden" id="edit-q-id">
+
+        <div style="margin-bottom: 12px;">
+            <label style="display: block; font-size: 13px; margin-bottom: 5px; color: #c4c7c5;">User Question (Voice):</label>
+            <input type="text" id="q-input" placeholder="e.g., من انت" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #444746; background: #131314; color: #fff; box-sizing: border-box; font-size: 14px;">
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label style="display: block; font-size: 13px; margin-bottom: 5px; color: #c4c7c5;">Robot Answer:</label>
+            <textarea id="a-input" placeholder="Robot response here..." style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #444746; background: #131314; color: #fff; box-sizing: border-box; height: 60px; resize: none; font-size: 14px;"></textarea>
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-bottom: 30px;">
+            <button id="btn-submit" onclick="saveCommand()" style="flex: 1; background-color: #4caf50; color: #fff; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 14px;">💾 Save Command</button>
+            <button id="btn-cancel" onclick="resetAdminForm()" style="display: none; flex: 1; background-color: #444746; color: #fff; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 14px;">Cancel</button>
+        </div>
+
+        <h3 style="color: var(--accent-blue); font-size: 15px; border-bottom: 1px solid #444746; padding-bottom: 8px;">📚 Registered Commands Bank</h3>
+        <div style="overflow-x: auto; background: #131314; border-radius: 8px; padding: 10px;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; color: #e3e3e3;">
+                <thead>
+                    <tr style="border-bottom: 2px solid #444746; color: #fff;">
+                        <th style="padding: 10px;">Question</th>
+                        <th style="padding: 10px;">Answer</th>
+                        <th style="padding: 10px; text-align: center;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="questions-table-body"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    let cachedCommands = []; // مصفوفة لتخزين البيانات محلياً لتسهيل التعديل
+
+    function updateSpeed(val) {
+        document.getElementById('speed-val').innerText = val;
+        fetch('/set-voice-speed', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({speed: val})
+        });
+    }
+
+    function saveCommand() {
+        const qId = document.getElementById('edit-q-id').value;
+        const q = document.getElementById('q-input').value.trim();
+        const a = document.getElementById('a-input').value.trim();
+
+        if(!q || !a) {
+            alert("Please fill all fields!");
+            return;
+        }
+
+        const data = { question: q, answer: a };
+        if (qId) { data.id = qId; } // إرسال الـ id لو في وضع التعديل
+
+        fetch('/save-settings', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(data)
+        }).then(() => {
+            resetAdminForm();
+            loadQuestionsTable();
+            alert("🎯 Saved successfully!");
+        });
+    }
+
+    function loadQuestionsTable() {
+        fetch('/get-questions')
+        .then(res => res.json())
+        .then(data => {
+            cachedCommands = data; // تخزين مؤقت للبيانات
+            const tbody = document.getElementById('questions-table-body');
+            tbody.innerHTML = '';
+            data.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.style.borderBottom = "1px solid #444746";
+                tr.innerHTML = `
+                    <td style="padding: 10px; color: #fff;">${item.question}</td>
+                    <td style="padding: 10px;">${item.answer}</td>
+                    <td style="padding: 10px; text-align: center; display: flex; gap: 8px; justify-content: center;">
+                        <button onclick="getAndEditQuestion(${item.id})" style="background: none; border: none; cursor: pointer; color: #ff9800; font-size: 16px;">📝</button>
+                        <button onclick="deleteQuestion(${item.id})" style="background: none; border: none; cursor: pointer; color: #ff6b6b; font-size: 16px;">❌</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        });
+    }
+
+    function getAndEditQuestion(id) {
+        const item = cachedCommands.find(c => c.id === id);
+        if(item) {
+            document.getElementById('form-title').innerText = "🔄 Edit Voice Command";
+            document.getElementById('edit-q-id').value = item.id;
+            document.getElementById('q-input').value = item.question;
+            document.getElementById('a-input').value = item.answer;
+
+            document.getElementById('btn-submit').style.background = '#ff9800';
+            document.getElementById('btn-submit').innerText = '🔄 Update Command';
+            document.getElementById('btn-cancel').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
+
+    function resetAdminForm() {
+        document.getElementById('form-title').innerText = "➕ Add Voice Command";
+        document.getElementById('edit-q-id').value = '';
+        document.getElementById('q-input').value = '';
+        document.getElementById('a-input').value = '';
+        document.getElementById('btn-submit').style.background = '#4caf50';
+        document.getElementById('btn-submit').innerText = '💾 Save Command';
+        document.getElementById('btn-cancel').style.display = 'none';
+    }
+
+    function deleteQuestion(id) {
+        if(confirm("Delete this command?")) {
+            fetch(`/delete-question/${id}`, { method: 'DELETE' }).then(() => loadQuestionsTable());
+        }
+    }
+
+    window.addEventListener('load', loadQuestionsTable);
+</script>
+{% endblock %}

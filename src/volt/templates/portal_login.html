@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>تسجيل الدخول - بوابة القسم الرقمية</title>
+    <style>
+        :root { --accent-blue: #00d2ff; }
+        body { background-color: #131314; color: #fff; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 20px; }
+        .login-card { max-width: 450px; margin: 60px auto; background-color: #1a1a1c; border: 1px solid #333; border-radius: 20px; overflow: hidden; text-align: right; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
+        .card-header { background-color: #2b2b2e; padding: 25px; text-align: center; border-bottom: 1px solid #333; }
+        .form-body { padding: 25px; }
+        .role-selector { display: flex; background-color: #111; padding: 5px; border-radius: 10px; margin-bottom: 20px; }
+        .role-option { flex: 1; text-align: center; color: #fff; font-size: 14px; padding: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; }
+        .input-group { margin-bottom: 18px; }
+        .input-group label { display: block; margin-bottom: 8px; font-size: 14px; color: #c4c7c5; }
+        .input-group input { width: 100%; padding: 12px; background-color: #2b2b2e; border: 1px solid #444; border-radius: 8px; color: #fff; font-size: 14px; box-sizing: border-box; outline: none; }
+        .input-group input:focus { border-color: var(--accent-blue); }
+        .btn-submit { width: 100%; padding: 14px; background-color: var(--accent-blue); color: #000; font-weight: bold; font-size: 16px; border: none; border-radius: 8px; cursor: pointer; transition: 0.2s; }
+        .btn-submit:hover { opacity: 0.9; transform: translateY(-1px); }
+        .alert-error { background-color: #441111; color: #ff9999; padding: 12px; border-radius: 8px; margin-bottom: 15px; font-size: 13px; text-align: center; border: 1px solid #662222; }
+    </style>
+</head>
+<body>
+<div dir="rtl">
+
+    <div class="login-card">
+        <div class="card-header">
+            <h2 style="margin: 0; font-size: 22px;">بوابة تسجيل الدخول موحدة</h2>
+            <p style="color: var(--accent-blue); margin: 6px 0 0 0; font-size: 13px;">الرجاء اختيار الفئة وإدخال بياناتك الحقيقية</p>
+        </div>
+
+        <form method="POST" class="form-body">
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <div class="alert-error">{{ messages[0] }}</div>
+                {% endif %}
+            {% endwith %}
+
+            <div class="role-selector">
+                <label class="role-option">
+                    <input type="radio" name="role" value="student" checked> طالب
+                </label>
+                <label class="role-option">
+                    <input type="radio" name="role" value="doctor"> دكتور
+                </label>
+                <label class="role-option">
+                    <input type="radio" name="role" value="admin"> أدمن
+                </label>
+            </div>
+
+            <div class="input-group">
+                <label>كود المستخدم</label>
+                <input type="text" name="code" required placeholder="أدخل كود الكلية الحقيقي">
+            </div>
+
+            <div class="input-group">
+                <label>كلمة المرور</label>
+                <input type="password" name="password" required placeholder="••••••••">
+            </div>
+
+            <button type="submit" class="btn-submit">دخول للمنصة الرقمية</button>
+
+            <div style="text-align: center; margin-top: 15px;">
+                <a href="/department-portal" style="color: #aaa; text-decoration: none; font-size: 13px;">← العودة لبوابة القسم</a>
+            </div>
+        </form>
+    </div>
+
+</div>
+</body>
+</html>

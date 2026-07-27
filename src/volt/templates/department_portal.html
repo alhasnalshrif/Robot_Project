@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>بوابة القسم الذكية الرقمية</title>
+    <style>
+        :root { --accent-blue: #00d2ff; }
+        body { background-color: #131314; color: #fff; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; position: relative;}
+
+        /* ================= زر العودة للرئيسية ================= */
+        .back-to-main-btn {
+            position: absolute; top: 20px; right: 20px; background-color: #2b2b2e; color: #fff;
+            padding: 10px 20px; text-decoration: none; border-radius: 8px; border: 1px solid #444;
+            font-weight: bold; display: inline-block; transition: 0.3s; box-shadow: 0 4px 6px rgba(0,0,0,0.3); z-index: 1000;
+        }
+        .back-to-main-btn:hover { background-color: #d32f2f; border-color: #b71c1c; transform: scale(1.05); }
+
+        .hero { text-align: center; padding: 60px 20px; background: linear-gradient(180deg, #1e1e21 0%, #131314 100%); border-bottom: 1px solid #333; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+        .btn-group { display: flex; justify-content: center; gap: 15px; margin-top: 25px; flex-wrap: wrap; }
+        .btn-portal { padding: 12px 28px; font-weight: bold; font-size: 15px; text-decoration: none; border-radius: 30px; border: 1px solid var(--accent-blue); color: var(--accent-blue); transition: 0.3s; }
+        .btn-portal.active { background-color: var(--accent-blue); color: #000; }
+        .btn-portal:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,210,255,0.3); }
+        .news-section { background-color: #1a1a1c; border: 1px solid #333; border-radius: 15px; padding: 25px; margin-top: 40px; }
+        .news-item { background-color: #2b2b2e; padding: 15px; border-radius: 8px; margin-bottom: 12px; border-right: 5px solid var(--accent-blue); animation: fadeIn 0.5s ease; position: relative;}
+        .news-meta { font-size: 12px; color: #aaa; margin-top: 8px; border-top: 1px dashed #444; padding-top: 5px; display: flex; justify-content: space-between;}
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<a href="/" class="back-to-main-btn">⬅️ العودة للرئيسية بالخارج</a>
+
+<div dir="rtl">
+    <div class="hero">
+        <h1 style="font-size: 36px; margin: 0;">المعهد العالى للهندسة للتكنولوجيا بالعريش  </h1>
+        <p style="color: #aaa; font-size: 16px; margin-top: 10px;">قسم هندسة الالكترونيات والاتصالات</p>
+        <div class="btn-group">
+            <a href="/portal-login" class="btn-portal active">🔐 تسجيل الدخول للنظام</a>
+            <a href="#announcements" class="btn-portal">📢 آخر إعلانات القسم</a>
+            <a href="/portal-courses" class="btn-portal">📚 ملفات المقررات والنتائج</a>
+            <a href="/portal-faculty" class="btn-portal">👥 شؤون هيئة التدريس</a>
+        </div>
+    </div>
+    <div class="container" id="announcements">
+        <div class="news-section">
+            <h2 style="margin-top: 0; border-bottom: 1px solid #333; padding-bottom: 10px; color: var(--accent-blue);">📢 شريط الأخبار الجارية والإعلانات الرسمية</h2>
+            <div style="margin-top: 20px;">
+                {% for ann in announcements %}
+                    <div class="news-item">
+                        <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #fff;">{{ ann.content }}</p>
+                        <div class="news-meta">
+                            <span style="color: var(--accent-blue);">بواسطة: {{ ann.author }}</span>
+                            <span>ينتهي في: {{ ann.expiry.replace('T', ' الساعة ') if ann.expiry else 'مستمر' }}</span>
+                        </div>
+                    </div>
+                {% else %}
+                    <p style="color: #aaa; text-align: center;">لا توجد إعلانات منشورة حالياً في بوابة القسم.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

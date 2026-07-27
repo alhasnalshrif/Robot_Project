@@ -1,0 +1,83 @@
+:root {
+    --bg-main: #131314;
+    --bg-card: #1e1e20;
+    --text-primary: #e3e3e3;
+    --accent-blue: #a8c7fa;
+    --accent-hover: #d3e3fd;
+}
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    margin: 0;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px; /* الحجم المثالي للابتوب والموبايل */
+    background-color: var(--bg-card);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    text-align: center;
+    box-sizing: border-box;
+}
+
+h1 {
+    color: var(--accent-blue);
+    font-size: 22px;
+    margin-bottom: 25px;
+}
+
+.pad-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.nav-btn {
+    background-color: #2b2b2e;
+    color: var(--text-primary);
+    border: 1px solid #444746;
+    padding: 14px 18px;
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 12px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: block;
+}
+
+.nav-btn:hover {
+    background-color: #37393b;
+    border-color: var(--accent-blue);
+    color: var(--accent-hover);
+    transform: translateY(-2px);
+}
+
+/* شفرة التجاوب للموبايل وشاشات العرض الصغيرة */
+@media (max-width: 480px) {
+    body {
+        padding: 5px;
+    }
+    .container {
+        border-radius: 12px;
+        padding: 15px;
+    }
+    h1 {
+        font-size: 18px;
+    }
+    .nav-btn {
+        font-size: 14px;
+        padding: 12px;
+    }
+}

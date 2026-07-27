@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>ملفات المقررات والنتائج - القسم</title>
+    <style>
+        :root { --accent-blue: #00d2ff; }
+        body { background-color: #131314; color: #fff; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 40px 20px; }
+        .container { max-width: 900px; margin: 0 auto; background-color: #1a1a1c; padding: 40px; border-radius: 20px; border: 1px solid #333; }
+        .year-section { background-color: #2b2b2e; border-radius: 12px; margin-bottom: 25px; padding: 20px; text-align: right; border-right: 5px solid var(--accent-blue); }
+        .year-title { color: #ffeb3b; margin-top: 0; margin-bottom: 15px; font-size: 20px; border-bottom: 1px solid #444; padding-bottom: 8px;}
+        .material-list { list-style: none; padding: 0; margin: 0; }
+        .material-item { display: flex; justify-content: space-between; align-items: center; background-color: #1e1e21; padding: 12px 15px; margin-bottom: 8px; border-radius: 6px; border: 1px solid #333; }
+        .material-link { color: var(--accent-blue); text-decoration: none; font-weight: bold; font-size: 14px; display: inline-flex; align-items: center; gap: 5px; }
+        .material-link:hover { text-decoration: underline; }
+        .back-btn { color: var(--accent-blue); text-decoration: none; font-weight: bold; font-size: 16px; margin-bottom: 25px; display: inline-block; text-align: right; width: 100%; }
+        .badge-type { background-color: #111; padding: 3px 8px; border-radius: 4px; font-size: 11px; color: #aaa; border: 1px solid #444; }
+    </style>
+</head>
+<body dir="rtl">
+    <div class="container">
+        <a href="/department-portal" class="back-btn">→ العودة للبوابة الرئيسية للقسم</a>
+        <h1 style="color: #fff; margin-top: 0; text-align: center;">📚 المقررات والمواد الدراسية المتاحة للعموم</h1>
+        <p style="color: #aaa; text-align: center; margin-bottom: 40px;">يمكنك هنا تصفح وتحميل ملفات المواد، الصور والـ PDFs التعليمية المرفوعة من قِبل إدارة القسم</p>
+
+        {% for year, mats in materials.items() %}
+        <div class="year-section">
+            <div class="year-title">📅 {{ year }}</div>
+            {% if mats %}
+                <ul class="material-list">
+                {% for mat in mats %}
+                    <li class="material-item">
+                        <div>
+                            <span style="font-size: 15px; font-weight: 500;">🔹 {{ mat.title }}</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <span class="badge-type">
+                                {% if mat.type == 'link' %}🌐 رابط إلكتروني{% else %}📄 ملف مرفوع للتحميل{% endif %}
+                            </span>
+                            <a href="{{ mat.link }}" target="_blank" class="material-link">📥 فتح / تحميل المحتوى</a>
+                        </div>
+                    </li>
+                {% endfor %}
+                </ul>
+            {% else %}
+                <p style="color: #888; font-size: 13px; margin: 0; padding: 5px 10px;">لا توجد مواد أو ملفات مرفوعة لهذه الفرقة حالياً.</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+
+        <p style="color: #555; font-size: 12px; text-align: center; margin-top: 40px;">* ملاحظة أمنية: يقتصر حق تعديل أو إضافة هذه الملفات لمدير النظام (الأدمن) من لوحة التحكم الخاصة به.</p>
+    </div>
+</body>
+</html>

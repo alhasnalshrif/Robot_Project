@@ -1,0 +1,4 @@
+MOVE = "1"
+ARRIVED = "2"
+RETURN_HOME = "3"
+HOME_REACHED = "0"

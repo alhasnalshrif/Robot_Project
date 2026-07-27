@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>لوحة التحكم - المنصة الرقمية</title>
+    <style>
+        :root { --accent-blue: #00d2ff; --accent-orange: #ff9800; }
+        body { background-color: #131314; color: #fff; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 20px; }
+        .header-bar { display: flex; justify-content: space-between; align-items: center; background-color: #2b2b2e; padding: 15px 20px; border-radius: 12px; margin-bottom: 25px; border: 1px solid #444; }
+        .badge { background-color: #111; padding: 4px 12px; border-radius: 20px; font-size: 12px; margin-right: 10px; color: var(--accent-blue); border: 1px solid #333; }
+        .btn-logout { background-color: #d32f2f; color: #fff; text-decoration: none; padding: 8px 16px; border-radius: 6px; font-size: 13px; font-weight: bold; }
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+        .dashboard-card { background-color: #1a1a1c; border: 1px solid #333; padding: 20px; border-radius: 15px; margin-bottom: 20px; }
+        .form-control { width: 100%; padding: 10px; background-color: #2b2b2e; border: 1px solid #444; border-radius: 6px; color: #fff; margin-bottom: 12px; box-sizing: border-box; }
+        .btn-action { background-color: var(--accent-blue); color: #000; font-weight: bold; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; }
+        .alert-box { background-color: #2e7d32; color: #fff; padding: 12px; border-radius: 8px; margin-bottom: 15px; text-align: center; }
+        .btn-delete { background-color: #c62828; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; }
+        .btn-edit { background-color: #1565c0; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; }
+    </style>
+</head>
+<body dir="rtl">
+
+    <div class="header-bar">
+        <div>
+            <span style="font-weight: bold; font-size: 18px;">مرحباً بك: {{ session['user_name'] }} </span>
+            <span class="badge">
+                {% if role == 'student' %}بوابة الطالب{% elif role == 'doctor' %}عضو هيئة تدريس{% else %}مدير النظام{% endif %}
+            </span>
+        </div>
+        <a href="/portal-logout" class="btn-logout">تسجيل الخروج</a>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="alert-box">{{ messages[0] }}</div>
+        {% endif %}
+    {% endwith %}
+
+    {% if role == 'student' %}
+    <div class="grid-container">
+        <div class="dashboard-card" style="text-align: center;">
+            <div style="font-size: 50px;">🎓</div>
+            <h2>{{ user.name }}</h2>
+            <p style="color: var(--accent-blue);">{{ user.department }}</p>
+            <p style="color: #aaa;">المستوى الدراسي: {{ user.year }}</p>
+            <div style="background-color: #111; padding: 12px; border-radius: 8px; margin-top: 15px;">
+                <span>📊 نسبة الغياب التراكمية: </span><strong style="color: #4caf50;">{{ user.attendance }}%</strong>
+            </div>
+        </div>
+        <div class="dashboard-card"
+     style="background:#1f1f23;border-radius:16px;padding:24px;box-shadow:0 4px 20px rgba(0,0,0,.15);">
+
+    <h3 style="margin:0 0 18px;color:var(--accent-blue);font-weight:600;">
+        📝 نتائج وبيان درجات المواد
+    </h3>
+
+    {% if user.grades %}
+
+    <div style="overflow-x:auto;">
+        <table style="
+            width:100%;
+            border-collapse:collapse;
+            overflow:hidden;
+            border-radius:12px;
+            background:#252529;
+        ">
+            <thead>
+                <tr style="background:#2d2d33;">
+                    <th style="padding:14px;color:#b8c2d0;font-size:14px;font-weight:600;text-align:center;border-bottom:1px solid #3a3a42;">
+                        المادة
+                    </th>
+                    <th style="padding:14px;color:#b8c2d0;font-size:14px;font-weight:600;text-align:center;border-bottom:1px solid #3a3a42;">
+                        الكويزات
+                    </th>
+                    <th style="padding:14px;color:#b8c2d0;font-size:14px;font-weight:600;text-align:center;border-bottom:1px solid #3a3a42;">
+                        الميدتيرم
+                    </th>
+                    <th style="padding:14px;color:#b8c2d0;font-size:14px;font-weight:600;text-align:center;border-bottom:1px solid #3a3a42;">
+                        اعمال السنه النهايُه
+                    </th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for subject, grades in user.grades.items() %}
+                <tr>
+                    <td style="
+                        padding:16px;
+                        color:#fff;
+                        font-weight:600;
+                        border-bottom:1px solid #333;
+                    ">
+                        {{ subject }}
+                    </td>
+
+                    <td style="
+                        padding:16px;
+                        text-align:center;
+                        color:#4da3ff;
+                        font-weight:600;
+                        border-bottom:1px solid #333;
+                    ">
+                        {{ grades.term }} / {{ grades.term_total|default(100) }}
+                    </td>
+
+                    <td style="
+                        padding:16px;
+                        text-align:center;
+                        color:#ffb84d;
+                        font-weight:600;
+                        border-bottom:1px solid #333;
+                    ">
+                        {{ grades.midterm }} / {{ grades.midterm_total|default(100) }}
+                    </td>
+
+                    <td style="
+                        padding:16px;
+                        text-align:center;
+                        color:#4ade80;
+                        font-weight:700;
+                        border-bottom:1px solid #333;
+                    ">
+                        {{ grades.final }} / {{ grades.final_total|default(100) }}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% else %}
+
+    <div style="
+        background:#252529;
+        padding:20px;
+        border-radius:12px;
+        text-align:center;
+        color:#9ca3af;
+    ">
+        لم يتم رصد أي درجات لك حتى الآن.
+    </div>
+
+    {% endif %}
+
+</div>
+<!--        <div class="dashboard-card">-->
+<!--            <h3 style="color: var(&#45;&#45;accent-blue); margin-top:0;">📝 نتائج وبيان درجات المواد</h3>-->
+<!--            {% if user.grades %}-->
+<!--                {% for subject, grades in user.grades.items() %}-->
+<!--                    <div style="background-color:#2b2b2e; padding:10px; margin-bottom:8px; border-radius:6px; border-right: 4px solid var(&#45;&#45;accent-blue);">-->
+<!--                        <strong>{{ subject }}</strong><br>-->
+<!--                        <small style="color:#aaa;"> كويزات: {{grades.term }} | ميدتيرم: {{ grades.midterm }} |  النهائى : {{ grades.final }}</small>-->
+<!--                    </div>-->
+<!--                {% endfor %}-->
+<!--            {% else %}-->
+<!--                <p style="color: #aaa; font-size: 13px;">لم يتم رصد أي درجات لك حتى الآن.</p>-->
+<!--            {% endif %}-->
+<!--        </div>-->
+    </div>
+    {% endif %}
+
+    {% if role == 'doctor' %}
+    <div class="grid-container">
+        <div class="dashboard-card">
+            <h3 style="color: var(--accent-orange); margin-top: 0;">📣 نشر إعلان جديد للقسم</h3>
+            <form action="/portal-add-announcement" method="POST">
+                <textarea name="content" class="form-control" rows="3" placeholder="اكتب نص الإعلان هنا..." required></textarea>
+                <label style="font-size: 13px; color: #aaa; display: block; margin-bottom: 5px;">متى ينتهي عرض هذا الإعلان؟ (تاريخ ووقت)</label>
+                <input type="datetime-local" name="expiry_datetime" class="form-control" required>
+                <button type="submit" class="btn-action" style="background-color: var(--accent-orange);">📌 نشر الإعلان الآن</button>
+            </form>
+        </div>
+
+        <div class="dashboard-card">
+            <h3 style="color: var(--accent-blue); margin-top:0;">⚙️ إدارة إعلاناتي السابقة</h3>
+            {% for ann in my_announcements %}
+                <div style="background-color: #2b2b2e; padding: 12px; border-radius: 8px; margin-bottom: 10px;">
+                    <p style="margin: 0 0 10px 0; font-size: 14px;">{{ ann.content }}</p>
+                    <div style="display: flex; gap: 10px;">
+                        <form action="/portal-delete-announcement/{{ ann.id }}" method="POST" onsubmit="return confirm('هل أنت متأكد من مسح الإعلان؟');">
+                            <button type="submit" class="btn-delete">❌ حذف</button>
+                        </form>
+                        <button onclick="document.getElementById('edit-{{ ann.id }}').style.display='block'" class="btn-edit">✏️ تعديل</button>
+                    </div>
+                    <form id="edit-{{ ann.id }}" action="/portal-edit-announcement/{{ ann.id }}" method="POST" style="display: none; margin-top: 10px; padding-top: 10px; border-top: 1px solid #444;">
+                        <textarea name="content" class="form-control" rows="2" required>{{ ann.content }}</textarea>
+                        <input type="datetime-local" name="expiry_datetime" class="form-control" value="{{ ann.expiry }}" required>
+                        <button type="submit" class="btn-action" style="padding: 5px 10px; font-size: 12px;">حفظ التعديل</button>
+                    </form>
+                </div>
+            {% else %}
+                <p style="color: #aaa; font-size: 13px;">لم تقم بنشر أي إعلانات بعد.</p>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    {% if role == 'admin' %}
+
+    <div class="dashboard-card" style="border-right: 5px solid var(--accent-blue); margin-bottom: 30px;">
+        <h3 style="color: var(--accent-blue); margin-top: 0;">📚 إدارة ورفع المقررات الدراسية العامة</h3>
+        <form action="/portal-add-course-material" method="POST" enctype="multipart/form-data">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px;">
+                <div>
+                    <label style="font-size: 13px; color: #aaa;">الفرقة الدراسية المستهدفة:</label>
+                    <select name="year" class="form-control" required>
+                        <option value="الفرقة الأولى">الفرقة الأولى</option>
+                        <option value="الفرقة الثانية">الفرقة الثانية</option>
+                        <option value="الفرقة الثالثة">الفرقة الثالثة</option>
+                        <option value="الفرقة الرابعة">الفرقة الرابعة</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="font-size: 13px; color: #aaa;">عنوان الملف / المادة:</label>
+                    <input type="text" name="title" class="form-control" placeholder="مثال: مادة معالجة الإشارات DSP - المحاضرة 1" required>
+                </div>
+                <div>
+                    <label style="font-size: 13px; color: #aaa;">نوع المحتوى المراد إضافته:</label>
+                    <select name="mat_type" id="mat_type" class="form-control" onchange="toggleMaterialInput()" required>
+                        <option value="link">🌐 إضافة رابط خارجي (درايف، موقع، لينك)</option>
+                        <option value="file">📄 رفع ملف مباشر (PDF، صورة، إلخ)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="container_link">
+                <label style="font-size: 13px; color: #aaa;">أدخل الرابط الإلكتروني بالكامل:</label>
+                <input type="url" name="link_url" class="form-control" placeholder="https://drive.google.com/..." id="url_field">
+            </div>
+
+            <div id="container_file" style="display: none;">
+                <label style="font-size: 13px; color: #aaa;">اختر الملف من جهازك (PDF أو صور):</label>
+                <input type="file" name="material_file" class="form-control" accept=".pdf, image/*" id="file_field">
+            </div>
+
+            <button type="submit" class="btn-action" style="margin-top: 10px; background-color: #4caf50; color: #fff;">💾 حفظ ونشر المقرر</button>
+        </form>
+
+        <script>
+            function toggleMaterialInput() {
+                var type = document.getElementById('mat_type').value;
+                if(type === 'link') {
+                    document.getElementById('container_link').style.display = 'block';
+                    document.getElementById('container_file').style.display = 'none';
+                    document.getElementById('url_field').required = true;
+                    document.getElementById('file_field').required = false;
+                } else {
+                    document.getElementById('container_link').style.display = 'none';
+                    document.getElementById('container_file').style.display = 'block';
+                    document.getElementById('url_field').required = false;
+                    document.getElementById('file_field').required = true;
+                }
+            }
+            window.onload = toggleMaterialInput; // تشغيل الفلترة عند التحميل تلقائياً
+        </script>
+
+        <h4 style="margin-top: 30px; color: var(--accent-orange); border-top: 1px solid #333; padding-top: 15px;">📋 المقررات المرفوعة حالياً في النظام:</h4>
+        {% if all_materials %}
+            <div style="max-height: 250px; overflow-y: auto;">
+                {% for mat in all_materials %}
+                <div style="background-color: #2b2b2e; padding: 10px; border-radius: 6px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <span style="color: var(--accent-blue); font-size: 12px;">[{{ mat.year }}]</span>
+                        <strong style="margin-right: 10px; font-size: 14px;">{{ mat.title }}</strong>
+                        <span style="font-size: 11px; color: #aaa;">({% if mat.type == 'link' %}رابط خارجي{% else %}ملف مرفوع{% endif %})</span>
+                    </div>
+                    <form action="/portal-delete-course-material/{{ mat.id }}" method="POST" style="margin:0;" onsubmit="return confirm('هل تريد حذف هذا الملف من المقررات العامة؟');">
+                        <button type="submit" class="btn-delete">حذف نهائي</button>
+                    </form>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p style="color: #aaa; font-size: 13px;">لا توجد ملفات مقررات مرفوعة حتى الآن.</p>
+        {% endif %}
+    </div>
+
+    <div class="dashboard-card" style="border-right: 5px solid var(--accent-orange); margin-bottom: 30px;">
+        <h3 style="color: var(--accent-orange); margin-top: 0;">📊 إضافة أو تعديل درجات طالب</h3>
+        <form action="/portal-add-grade" method="POST">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-bottom: 15px;">
+                <div>
+                    <label style="font-size: 13px; color: #aaa;">كود الطالب:</label>
+                    <input type="text" name="student_code" class="form-control" placeholder="أدخل كود الطالب المسجل" required>
+                </div>
+                <div>
+                    <label style="font-size: 13px; color: #aaa;">اسم المادة:</label>
+                    <input type="text" name="subject" class="form-control" placeholder="مثال: DSP, VLSI..." required>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px;">
+                <div>
+                    <label style="font-size: 13px; color: #aaa;">كويزات (Quizzes):</label>
+                    <input type="number" name="term" class="form-control" value="0" min="0">
+                    <label style="font-size: 12px; color: #888;">Full degree:</label>
+                    <input type="number" name="term_total" class="form-control" value="100" min="0">
+                </div>
+                <div>
+                    <label style="font-size: 13px; color: #aaa;">الميد تيرم (Midterm):</label>
+                    <input type="number" name="midterm" class="form-control" value="0" min="0">
+                    <label style="font-size: 12px; color: #888;">Full degree:</label>
+                    <input type="number" name="midterm_total" class="form-control" value="100" min="0">
+                </div>
+                <div>
+                    <label style="font-size: 13px; color: #aaa;">اعمال السنة (Semster work):</label>
+                    <input type="number" name="final" class="form-control" value="0" min="0">
+                    <label style="font-size: 12px; color: #888;">Full degree:</label>
+                    <input type="number" name="final_total" class="form-control" value="100" min="0">
+                </div>
+            </div>
+
+            <button type="submit" class="btn-action" style="margin-top: 15px; width: 100%; background-color: var(--accent-orange); color: #000;">💾 حفظ الدرجات للطالب</button>
+        </form>
+    </div>
+    <div class="dashboard-card">
+        <h3 style="color: var(--accent-blue); margin-top: 0;">📥 استيراد بيانات المستخدمين (Excel)</h3>
+        <form action="/portal-import-excel" method="POST" enctype="multipart/form-data" style="display: flex; gap: 15px; align-items: center; flex-wrap: wrap;">
+            <select name="role_type" class="form-control" style="width: 150px; margin: 0;">
+                <option value="student">طلاب الجدد</option>
+                <option value="doctor">أعضاء هيئة تدريس</option>
+            </select>
+            <input type="file" name="excel_file" accept=".xlsx, .csv" class="form-control" style="width: 250px; margin: 0;" required>
+            <button type="submit" class="btn-action">🚀 دمج البيانات</button>
+        </form>
+    </div>
+
+    <div class="dashboard-card">
+        <h3 style="color: var(--accent-orange); margin-top: 0;">📢 إدارة إعلانات القسم (صلاحية الأدمن)</h3>
+        {% for ann in all_announcements %}
+            <div style="background-color: #2b2b2e; padding: 10px; border-radius: 6px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <span style="color: var(--accent-blue); font-size: 12px;">[{{ ann.author }}]</span>
+                    <span style="font-size: 14px; margin-right: 10px;">{{ ann.content }}</span>
+                </div>
+                <form action="/portal-delete-announcement/{{ ann.id }}" method="POST" style="margin:0;">
+                    <button type="submit" class="btn-delete">مسح</button>
+                </form>
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+</body>
+</html>

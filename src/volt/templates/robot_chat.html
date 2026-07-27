@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080b15">
+    <title>VOLT AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/robot_chat.css') }}">
+</head>
+<body>
+<main class="app-shell">
+    <aside class="sidebar">
+        <a class="brand" href="/" aria-label="VOLT home"><span class="brand-mark">V</span><span>VOLT<span class="brand-ai">AI</span></span></a>
+        <nav class="side-nav" aria-label="Main navigation">
+            <a class="side-link active" href="/page2"><span>✦</span> AI Conversation</a>
+            <a class="side-link" href="/navigation"><span>⌖</span> Robot Navigation</a>
+            <a class="side-link" href="/department-portal"><span>▦</span> Department Portal</a>
+        </nav>
+        <div class="side-bottom">
+            <button id="clear-history" class="subtle-button">⌫ Clear conversation</button>
+            <p>Offline: Faster Whisper · Piper · ESP32</p>
+        </div>
+    </aside>
+
+    <section class="workspace">
+        <header class="topbar">
+            <div class="mobile-brand"><span class="brand-mark">V</span> VOLT<span class="brand-ai">AI</span></div>
+            <div class="robot-presence">
+                <span id="robot-dot" class="presence-dot"></span>
+                <div><strong id="robot-state">Connecting</strong><small id="robot-detail">Checking local robot</small></div>
+            </div>
+            <button id="new-chat" class="new-chat">＋ New chat</button>
+        </header>
+
+        <div class="conversation" id="conversation" aria-live="polite">
+            <section class="dashboard-strip" aria-label="Live robot monitoring">
+                <span>🎤 <b id="dash-mic">0</b></span><span>📝 <b id="dash-transcript">—</b></span>
+                <span>🌐 <b id="dash-language">—</b></span><span>🧭 <b id="dash-intent">—</b></span>
+                <span>CPU <b id="dash-cpu">—</b></span><span>RAM <b id="dash-ram">—</b></span>
+            </section>
+            <section class="hero" id="welcome">
+                <div class="hero-orb">✦</div>
+                <p class="eyebrow">LOCAL EDUCATIONAL ROBOT</p>
+                <h1>How can I help?</h1>
+                <p>Ask in Arabic or English. VOLT detects your language automatically.</p>
+                <div class="suggestions">
+                    <button data-prompt="What can you do?">What can you do?</button>
+                    <button data-prompt="ما هي الأماكن المتاحة؟">ما هي الأماكن المتاحة؟</button>
+                    <button data-prompt="What are the latest announcements?">Latest announcements</button>
+                    <button data-prompt="ارجع الروبوت للقاعدة">Return robot home</button>
+                </div>
+            </section>
+        </div>
+
+        <footer class="composer-area">
+            <div id="voice-status" class="voice-status" hidden><span></span> 🎤 Listening…</div>
+            <form id="chat-form" class="composer">
+                <button id="mic-button" class="mic-button" type="button" aria-label="Talk to VOLT">🎙</button>
+                <input id="message-input" autocomplete="off" maxlength="600" placeholder="Message VOLT in Arabic or English…" aria-label="Message VOLT">
+                <button id="send-button" class="send-button" type="submit" aria-label="Send message">↑</button>
+            </form>
+            <p class="composer-note">🎤 Listening · 📝 Recognizing · 🧠 Thinking · 🗣 Speaking · 🤖 Moving · ✅ Arrived</p>
+        </footer>
+    </section>
+</main>
+<script src="{{ url_for('static', filename='js/robot_chat.js') }}"></script>
+</body>
+</html>

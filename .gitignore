@@ -1,0 +1,12 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+runtime/logs/
+*.db-journal
+local_pure_voice.wav
+runtime/audio/
+src/volt/static/uploads/*
+!src/volt/static/uploads/.gitkeep
+assets/models/
+.pytest_cache/

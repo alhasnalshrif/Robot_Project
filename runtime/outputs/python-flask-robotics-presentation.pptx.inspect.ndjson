@@ -1,0 +1,238 @@
+{"kind":"deck","id":"pr/nfgeg5","name":"Deck"}
+{"kind":"layout","layoutId":"3ef5665d-6b2f-4aee-a541-b1875f817524","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"c0717268-8cb7-46fa-83c7-2916ec4276cd","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/2b6hrw","slide":1,"title":"VOLT","textShapes":11}
+{"kind":"shape","id":"sh/9knih4by","slide":1,"bbox":[0,0,420,720]}
+{"kind":"shape","id":"sh/2t83itgf","slide":1,"bbox":[76,116,270,270]}
+{"kind":"textbox","id":"sh/re1w7mp0","slide":1,"text":"VOLT","textPreview":"VOLT","textChars":4,"textLines":1,"bbox":[106,202,210,70]}
+{"kind":"textbox","id":"sh/kb6xkf6d","slide":1,"text":"Educational Robot","textPreview":"Educational Robot","textChars":17,"textLines":1,"bbox":[94,284,236,34]}
+{"kind":"shape","id":"sh/9w3m94fu","slide":1,"bbox":[472,92,720,246]}
+{"kind":"textbox","id":"sh/25kb6xkf","slide":1,"text":"Python Backend & Libraries","textPreview":"Python Backend & Libraries","textChars":26,"textLines":1,"bbox":[510,124,640,54]}
+{"kind":"textbox","id":"sh/rqd4vmtw","slide":1,"text":"دور بايثون في مشروع VOLT لم يكن مجرد كتابة صفحات، بل بناء طبقة تحكم تربط بين واجهة الويب، معالجة الصوت، قاعدة البيانات، والتواصل مع ESP32.","textPreview":"دور بايثون في مشروع VOLT لم يكن مجرد كتابة صفحات، بل بناء طبقة تحكم تربط بين واجهة الويب، معالجة الصوت، قاعدة البيانات، والتواصل مع ESP32.","textChars":138,"textLines":1,"bbox":[514,206,638,86]}
+{"kind":"shape","id":"sh/kjm1cfa9","slide":1,"bbox":[1010,410,150,42]}
+{"kind":"textbox","id":"sh/94fu18jq","slide":1,"text":"Web Control","textPreview":"Web Control","textChars":11,"textLines":1,"bbox":[1022,419,126,24]}
+{"kind":"shape","id":"sh/1orytsvu","slide":1,"bbox":[830,410,150,42]}
+{"kind":"textbox","id":"sh/c7u54zid","slide":1,"text":"Voice AI","textPreview":"Voice AI","textChars":8,"textLines":1,"bbox":[842,419,126,24]}
+{"kind":"shape","id":"sh/jm1cfa9w","slide":1,"bbox":[650,410,150,42]}
+{"kind":"textbox","id":"sh/u18jqh0f","slide":1,"text":"Data Layer","textPreview":"Data Layer","textChars":10,"textLines":1,"bbox":[662,419,126,24]}
+{"kind":"shape","id":"sh/1032lszq","slide":1,"bbox":[470,410,150,42]}
+{"kind":"textbox","id":"sh/cfa9w3m9","slide":1,"text":"Hardware Link","textPreview":"Hardware Link","textChars":13,"textLines":1,"bbox":[482,419,126,24]}
+{"kind":"shape","id":"sh/judg7ads","slide":1,"bbox":[472,512,720,116]}
+{"kind":"shape","id":"sh/u9knih4b","slide":1,"bbox":[472,512,10,116]}
+{"kind":"textbox","id":"sh/54zidony","slide":1,"text":"محور العرض","textPreview":"محور العرض","textChars":10,"textLines":1,"bbox":[496,530,672,30]}
+{"kind":"textbox","id":"sh/cj6tovah","slide":1,"text":"شرح سبب اختيار Python و Flask، ثم توضيح أهم المكتبات وأجزاء الكود التي جعلت الروبوت يسمع، يعالج، يرد، ويتحرك.","textPreview":"شرح سبب اختيار Python و Flask، ثم توضيح أهم المكتبات وأجزاء الكود التي جعلت الروبوت يسمع، يعالج، يرد، ويتحرك.","textChars":109,"textLines":1,"bbox":[506,570,652,44]}
+{"kind":"textbox","id":"sh/crmhk3q5","slide":1,"text":"VOLT Educational Robot | 1/10","textPreview":"VOLT Educational Robot | 1/10","textChars":29,"textLines":1,"bbox":[72,670,1136,24]}
+{"kind":"notes","id":"nt/2b6hrw","slide":1,"text":""}
+{"kind":"slide","id":"sl/jisdlx","slide":2,"title":"Technology Choice","textShapes":15}
+{"kind":"shape","id":"sh/oza1gvy9","slide":2,"bbox":[0,0,1280,160]}
+{"kind":"shape","id":"sh/zed8v6ps","slide":2,"bbox":[0,150,1280,10]}
+{"kind":"textbox","id":"sh/6xkf6dcb","slide":2,"text":"Technology Choice","textPreview":"Technology Choice","textChars":17,"textLines":1,"bbox":[760,36,448,26]}
+{"kind":"textbox","id":"sh/hwfyxobm","slide":2,"text":"لماذا Python و Flask؟","textPreview":"لماذا Python و Flask؟","textChars":21,"textLines":1,"bbox":[360,70,848,60]}
+{"kind":"textbox","id":"sh/obm58z25","slide":2,"text":"VOLT Educational Robot | 2/10","textPreview":"VOLT Educational Robot | 2/10","textChars":29,"textLines":1,"bbox":[72,670,1136,24]}
+{"kind":"shape","id":"sh/zqtcj6to","slide":2,"bbox":[72,190,350,390]}
+{"kind":"shape","id":"sh/65wjudg7","slide":2,"bbox":[465,190,350,390]}
+{"kind":"shape","id":"sh/h0fepkzu","slide":2,"bbox":[858,190,350,390]}
+{"kind":"textbox","id":"sh/sfil0rqd","slide":2,"text":"Python","textPreview":"Python","textChars":6,"textLines":1,"bbox":[112,226,270,40]}
+{"kind":"shape","id":"sh/qtcj6tov","slide":2,"bbox":[352,315,9,9]}
+{"kind":"textbox","id":"sh/je9cvixc","slide":2,"text":"مناسبة لمشاريع AI و Robotics بسبب مكتباتها المتخصصة.","textPreview":"مناسبة لمشاريع AI و Robotics بسبب مكتباتها المتخصصة.","textChars":52,"textLines":1,"bbox":[120,306,216,68]}
+{"kind":"shape","id":"sh/8z25kb6x","slide":2,"bbox":[352,403,9,9]}
+{"kind":"textbox","id":"sh/1gvy90je","slide":2,"text":"تسمح بتطوير سريع وتجربة الكود مع الهاردوير بسهولة.","textPreview":"تسمح بتطوير سريع وتجربة الكود مع الهاردوير بسهولة.","textChars":50,"textLines":1,"bbox":[120,394,216,68]}
+{"kind":"shape","id":"sh/q1orytsv","slide":2,"bbox":[352,491,9,9]}
+{"kind":"textbox","id":"sh/fmlkjm1c","slide":2,"text":"الكود مقروء، وده مهم في المناقشة والصيانة.","textPreview":"الكود مقروء، وده مهم في المناقشة والصيانة.","textChars":42,"textLines":1,"bbox":[120,482,216,54]}
+{"kind":"textbox","id":"sh/87ed8bat","slide":2,"text":"Flask","textPreview":"Flask","textChars":5,"textLines":1,"bbox":[505,226,270,40]}
+{"kind":"shape","id":"sh/xs72x4na","slide":2,"bbox":[744,315,9,9]}
+{"kind":"textbox","id":"sh/qd4vmtwr","slide":2,"text":"Framework خفيف لبناء صفحات و APIs بدون تعقيد.","textPreview":"Framework خفيف لبناء صفحات و APIs بدون تعقيد.","textChars":45,"textLines":1,"bbox":[512,306,216,68]}
+{"kind":"shape","id":"sh/fyxobm58","slide":2,"bbox":[744,403,9,9]}
+{"kind":"textbox","id":"sh/7y1kre1w","slide":2,"text":"يناسب ربط الواجهة بالدوال الخلفية في Python.","textPreview":"يناسب ربط الواجهة بالدوال الخلفية في Python.","textChars":44,"textLines":1,"bbox":[512,394,216,68]}
+{"kind":"shape","id":"sh/ed8v6psf","slide":2,"bbox":[744,491,9,9]}
+{"kind":"textbox","id":"sh/p4r65wju","slide":2,"text":"يسهل إرسال JSON للواجهة عند تنفيذ أوامر الروبوت.","textPreview":"يسهل إرسال JSON للواجهة عند تنفيذ أوامر الروبوت.","textChars":48,"textLines":1,"bbox":[512,482,216,54]}
+{"kind":"textbox","id":"sh/wjudg7ad","slide":2,"text":"نتيجة الاختيار","textPreview":"نتيجة الاختيار","textChars":14,"textLines":1,"bbox":[898,226,270,40]}
+{"kind":"shape","id":"sh/7qpg3ex0","slide":2,"bbox":[1138,315,9,9]}
+{"kind":"textbox","id":"sh/i5sneloj","slide":2,"text":"طبقة Backend واحدة تتحكم في الصوت والبيانات والحركة.","textPreview":"طبقة Backend واحدة تتحكم في الصوت والبيانات والحركة.","textChars":52,"textLines":1,"bbox":[906,306,216,68]}
+{"kind":"shape","id":"sh/pwb2hwfy","slide":2,"bbox":[1138,403,9,9]}
+{"kind":"textbox","id":"sh/0bi9s36h","slide":2,"text":"إمكانية تشغيل المشروع في وضع محاكاة عند غياب الهاردوير.","textPreview":"إمكانية تشغيل المشروع في وضع محاكاة عند غياب الهاردوير.","textChars":55,"textLines":1,"bbox":[906,394,216,68]}
+{"kind":"shape","id":"sh/7ed8bat4","slide":2,"bbox":[1138,491,9,9]}
+{"kind":"textbox","id":"sh/itgfmlkj","slide":2,"text":"سهولة التوسع بإضافة صفحات أو أوامر جديدة.","textPreview":"سهولة التوسع بإضافة صفحات أو أوامر جديدة.","textChars":41,"textLines":1,"bbox":[906,482,216,54]}
+{"kind":"notes","id":"nt/jisdlx","slide":2,"text":""}
+{"kind":"slide","id":"sl/9unehd","slide":3,"title":"System Flow","textShapes":15}
+{"kind":"shape","id":"sh/jqh0fepk","slide":3,"bbox":[0,0,1280,160]}
+{"kind":"shape","id":"sh/8bat47y1","slide":3,"bbox":[0,150,1280,10]}
+{"kind":"textbox","id":"sh/1w7mp0bi","slide":3,"text":"System Flow","textPreview":"System Flow","textChars":11,"textLines":1,"bbox":[760,36,448,26]}
+{"kind":"textbox","id":"sh/qh0fepkz","slide":3,"text":"الصورة العامة للنظام الخلفي","textPreview":"الصورة العامة للنظام الخلفي","textChars":27,"textLines":1,"bbox":[360,70,848,60]}
+{"kind":"textbox","id":"sh/j2t83itg","slide":3,"text":"VOLT Educational Robot | 3/10","textPreview":"VOLT Educational Robot | 3/10","textChars":29,"textLines":1,"bbox":[72,670,1136,24]}
+{"kind":"shape","id":"sh/8nqxs72x","slide":3,"bbox":[900,210,170,116]}
+{"kind":"textbox","id":"sh/18jqh0fe","slide":3,"text":"User Interface","textPreview":"User Interface","textChars":14,"textLines":1,"bbox":[912,238,146,28]}
+{"kind":"textbox","id":"sh/ulwval87","slide":3,"text":"HTML / Forms / Buttons","textPreview":"HTML / Forms / Buttons","textChars":22,"textLines":1,"bbox":[912,280,146,24]}
+{"kind":"shape","id":"sh/j6tovaho","slide":3,"bbox":[690,210,170,116]}
+{"kind":"textbox","id":"sh/j2t83itg","slide":3,"text":"Flask Routes","textPreview":"Flask Routes","textChars":12,"textLines":1,"bbox":[702,238,146,28]}
+{"kind":"textbox","id":"sh/qh0fepkz","slide":3,"text":"Requests + JSON","textPreview":"Requests + JSON","textChars":15,"textLines":1,"bbox":[702,280,146,24]}
+{"kind":"shape","id":"sh/18jqh0fe","slide":3,"bbox":[480,210,170,116]}
+{"kind":"textbox","id":"sh/8nqxs72x","slide":3,"text":"Python Logic","textPreview":"Python Logic","textChars":12,"textLines":1,"bbox":[492,238,146,28]}
+{"kind":"textbox","id":"sh/jqh0fepk","slide":3,"text":"Voice + DB + State","textPreview":"Voice + DB + State","textChars":18,"textLines":1,"bbox":[492,280,146,24]}
+{"kind":"shape","id":"sh/q5o7qpg3","slide":3,"bbox":[270,210,170,116]}
+{"kind":"textbox","id":"sh/1w7mp0bi","slide":3,"text":"SQLite","textPreview":"SQLite","textChars":6,"textLines":1,"bbox":[282,238,146,28]}
+{"kind":"textbox","id":"sh/8bat47y1","slide":3,"text":"Commands + Locations","textPreview":"Commands + Locations","textChars":20,"textLines":1,"bbox":[282,280,146,24]}
+{"kind":"shape","id":"sh/ji5snelo","slide":3,"bbox":[92,210,170,116]}
+{"kind":"textbox","id":"sh/uxc3ylc7","slide":3,"text":"ESP32 Robot","textPreview":"ESP32 Robot","textChars":11,"textLines":1,"bbox":[104,238,146,28]}
+{"kind":"textbox","id":"sh/2t83itgf","slide":3,"text":"Serial / Bluetooth","textPreview":"Serial / Bluetooth","textChars":18,"textLines":1,"bbox":[104,280,146,24]}
+{"kind":"shape","id":"sh/re1w7mp0","slide":3,"bbox":[858,246,42,38]}
+{"kind":"shape","id":"sh/kzupwb2h","slide":3,"bbox":[648,246,42,38]}
+{"kind":"shape","id":"sh/9knih4by","slide":3,"bbox":[438,246,42,38]}
+{"kind":"shape","id":"sh/25kb6xkf","slide":3,"bbox":[228,246,42,38]}
+{"kind":"shape","id":"sh/rqd4vmtw","slide":3,"bbox":[140,408,1000,132]}
+{"kind":"shape","id":"sh/kb6xkf6d","slide":3,"bbox":[140,408,10,132]}
+{"kind":"textbox","id":"sh/9w3m94fu","slide":3,"text":"فكرة التشغيل","textPreview":"فكرة التشغيل","textChars":12,"textLines":1,"bbox":[164,426,952,30]}
+{"kind":"textbox","id":"sh/2hwfyxob","slide":3,"text":"كل عملية مهمة تمر من خلال Python: استقبال الطلب من Flask، قراءة أو تحديث البيانات، تشغيل الصوت، ثم إرسال أمر للـ ESP32 عند الحاجة.","textPreview":"كل عملية مهمة تمر من خلال Python: استقبال الطلب من Flask، قراءة أو تحديث البيانات، تشغيل الصوت، ثم إرسال أمر للـ ESP32 عند الحاجة.","textChars":130,"textLines":1,"bbox":[174,466,932,60]}
+{"kind":"notes","id":"nt/9unehd","slide":3,"text":""}
+{"kind":"slide","id":"sl/qivu5y","slide":4,"title":"Library Map","textShapes":21}
+{"kind":"shape","id":"sh/loj2t83i","slide":4,"bbox":[0,0,1280,160]}
+{"kind":"shape","id":"sh/ex0nuxc3","slide":4,"bbox":[0,150,1280,10]}
+{"kind":"textbox","id":"sh/3itgfmlk","slide":4,"text":"Library Map","textPreview":"Library Map","textChars":11,"textLines":1,"bbox":[760,36,448,26]}
+{"kind":"textbox","id":"sh/wb2hwfyx","slide":4,"text":"المكتبات ودور كل واحدة","textPreview":"المكتبات ودور كل واحدة","textChars":22,"textLines":1,"bbox":[360,70,848,60]}
+{"kind":"textbox","id":"sh/lwval87e","slide":4,"text":"VOLT Educational Robot | 4/10","textPreview":"VOLT Educational Robot | 4/10","textChars":29,"textLines":1,"bbox":[72,670,1136,24]}
+{"kind":"shape","id":"sh/e9cvixcz","slide":4,"bbox":[110,184,1060,416]}
+{"kind":"textbox","id":"sh/3q5o7qpg","slide":4,"text":"Library","textPreview":"Library","textChars":7,"textLines":1,"bbox":[850,210,250,30]}
+{"kind":"textbox","id":"sh/sneloj2t","slide":4,"text":"Role inside VOLT","textPreview":"Role inside VOLT","textChars":16,"textLines":1,"bbox":[180,210,620,30]}
+{"kind":"textbox","id":"sh/l87ed8ba","slide":4,"text":"Flask","textPreview":"Flask","textChars":5,"textLines":1,"bbox":[820,254,300,24]}
+{"kind":"textbox","id":"sh/5kb6xkf6","slide":4,"text":"Web server, templates, API routes","textPreview":"Web server, templates, API routes","textChars":33,"textLines":1,"bbox":[170,254,630,24]}
+{"kind":"shape","id":"sh/czed8v6p","slide":4,"bbox":[140,289,1000,32]}
+{"kind":"textbox","id":"sh/neloj2t8","slide":4,"text":"Vosk","textPreview":"Vosk","textChars":4,"textLines":1,"bbox":[820,294,300,24]}
+{"kind":"textbox","id":"sh/ytsvu9kn","slide":4,"text":"Offline speech recognition","textPreview":"Offline speech recognition","textChars":26,"textLines":1,"bbox":[170,294,630,24]}
+{"kind":"textbox","id":"sh/5sneloj2","slide":4,"text":"sounddevice + scipy","textPreview":"sounddevice + scipy","textChars":19,"textLines":1,"bbox":[820,334,300,24]}
+{"kind":"textbox","id":"sh/cbulwval","slide":4,"text":"Audio recording and WAV export","textPreview":"Audio recording and WAV export","textChars":30,"textLines":1,"bbox":[170,334,630,24]}
+{"kind":"shape","id":"sh/nqxs72x4","slide":4,"bbox":[140,369,1000,32]}
+{"kind":"textbox","id":"sh/u54zidon","slide":4,"text":"gTTS + pyttsx3","textPreview":"gTTS + pyttsx3","textChars":14,"textLines":1,"bbox":[820,374,300,24]}
+{"kind":"textbox","id":"sh/5wjudg7a","slide":4,"text":"Online and offline text-to-speech","textPreview":"Online and offline text-to-speech","textChars":33,"textLines":1,"bbox":[170,374,630,24]}
+{"kind":"textbox","id":"sh/gbq1oryt","slide":4,"text":"sqlite3 + json","textPreview":"sqlite3 + json","textChars":14,"textLines":1,"bbox":[820,414,300,24]}
+{"kind":"textbox","id":"sh/cj6tovah","slide":4,"text":"Local data storage and structured fields","textPreview":"Local data storage and structured fields","textChars":40,"textLines":1,"bbox":[170,414,630,24]}
+{"kind":"shape","id":"sh/54zidony","slide":4,"bbox":[140,449,1000,32]}
+{"kind":"textbox","id":"sh/udg7adsj","slide":4,"text":"pyserial","textPreview":"pyserial","textChars":8,"textLines":1,"bbox":[820,454,300,24]}
+{"kind":"textbox","id":"sh/nyd0z610","slide":4,"text":"Communication with ESP32","textPreview":"Communication with ESP32","textChars":24,"textLines":1,"bbox":[170,454,630,24]}
+{"kind":"textbox","id":"sh/cvixczed","slide":4,"text":"threading","textPreview":"threading","textChars":9,"textLines":1,"bbox":[820,494,300,24]}
+{"kind":"textbox","id":"sh/5gbq1ory","slide":4,"text":"Background robot tasks","textPreview":"Background robot tasks","textChars":22,"textLines":1,"bbox":[170,494,630,24]}
+{"kind":"shape","id":"sh/upwb2hwf","slide":4,"bbox":[140,529,1000,32]}
+{"kind":"textbox","id":"sh/nap4r65w","slide":4,"text":"pygame","textPreview":"pygame","textChars":6,"textLines":1,"bbox":[820,534,300,24]}
+{"kind":"textbox","id":"sh/c7u54zid","slide":4,"text":"Playing generated MP3 responses","textPreview":"Playing generated MP3 responses","textChars":31,"textLines":1,"bbox":[170,534,630,24]}
+{"kind":"notes","id":"nt/qivu5y","slide":4,"text":""}
+{"kind":"slide","id":"sl/uqz93j","slide":5,"title":"Web Layer","textShapes":10}
+{"kind":"shape","id":"sh/onyd0z61","slide":5,"bbox":[0,0,1280,160]}
+{"kind":"shape","id":"sh/z25kb6xk","slide":5,"bbox":[0,150,1280,10]}
+{"kind":"textbox","id":"sh/6hcrmhk3","slide":5,"text":"Web Layer","textPreview":"Web Layer","textChars":9,"textLines":1,"bbox":[760,36,448,26]}
+{"kind":"textbox","id":"sh/dg7adsji","slide":5,"text":"ربط واجهة التحكم باستخدام Flask","textPreview":"ربط واجهة التحكم باستخدام Flask","textChars":31,"textLines":1,"bbox":[360,70,848,60]}
+{"kind":"textbox","id":"sh/ovahoza1","slide":5,"text":"VOLT Educational Robot | 5/10","textPreview":"VOLT Educational Robot | 5/10","textChars":29,"textLines":1,"bbox":[72,670,1136,24]}
+{"kind":"shape","id":"sh/vahoza1g","slide":5,"bbox":[72,184,608,420]}
+{"kind":"shape","id":"sh/6tovahoz","slide":5,"bbox":[72,184,608,42]}
+{"kind":"textbox","id":"sh/dsji5sne","slide":5,"text":"app.py - route/controller example","textPreview":"app.py - route/controller example","textChars":33,"textLines":1,"bbox":[94,202,564,22]}
+{"kind":"textbox","id":"sh/o7qpg3ex","slide":5,"text":"app = Flask(__name__)\n\n@app.route('/navigation')\ndef navigation_page():\n    return render_template('robot_navigation.html')\n\n@app.route('/go-to-location/<int:room_id>', methods=['POST'])\ndef go_to_location(room_id):\n    global is_robot_busy\n    if is_robot_busy:\n        return jsonify({\"status\": \"error\",\n                        \"message\": \"Robot is busy!\"})\n\n    is_robot_busy = True\n    threading.Thread(target=robot_task,\n                     args=(room_id,)).start()\n    return jsonify({\"status\": \"success\"})","textPreview":"app = Flask(__name__) |  | @app.route('/navigation') | def navigation_page(): |     return render_template('robot_navigation.html') |  | ...","textChars":513,"textLines":17,"bbox":[94,236,564,354]}
+{"kind":"shape","id":"sh/q5o7qpg3","slide":5,"bbox":[724,184,484,420]}
+{"kind":"textbox","id":"sh/jqh0fepk","slide":5,"text":"ماذا يوضح الكود؟","textPreview":"ماذا يوضح الكود؟","textChars":16,"textLines":1,"bbox":[760,222,410,34]}
+{"kind":"shape","id":"sh/8bat47y1","slide":5,"bbox":[1094,309,9,9]}
+{"kind":"textbox","id":"sh/1w7mp0bi","slide":5,"text":"كل URL مرتبط بدالة Python محددة.","textPreview":"كل URL مرتبط بدالة Python محددة.","textChars":32,"textLines":1,"bbox":[782,300,296,46]}
+{"kind":"shape","id":"sh/qh0fepkz","slide":5,"bbox":[1094,375,9,9]}
+{"kind":"textbox","id":"sh/j2t83itg","slide":5,"text":"صفحة navigation تعرض واجهة التحكم.","textPreview":"صفحة navigation تعرض واجهة التحكم.","textChars":34,"textLines":1,"bbox":[782,366,296,46]}
+{"kind":"shape","id":"sh/8nqxs72x","slide":5,"bbox":[1094,441,9,9]}
+{"kind":"textbox","id":"sh/18jqh0fe","slide":5,"text":"حالة is_robot_busy تمنع تشغيل أمرين حركة في نفس الوقت.","textPreview":"حالة is_robot_busy تمنع تشغيل أمرين حركة في نفس الوقت.","textChars":54,"textLines":1,"bbox":[782,432,296,62]}
+{"kind":"shape","id":"sh/ulwval87","slide":5,"bbox":[1094,525,9,9]}
+{"kind":"textbox","id":"sh/j6tovaho","slide":5,"text":"threading يسمح بتشغيل المهمة بدون تجميد صفحة الويب.","textPreview":"threading يسمح بتشغيل المهمة بدون تجميد صفحة الويب.","textChars":51,"textLines":1,"bbox":[782,516,296,62]}
+{"kind":"notes","id":"nt/uqz93j","slide":5,"text":""}
+{"kind":"slide","id":"sl/4pidhj","slide":6,"title":"Startup Logic","textShapes":9}
+{"kind":"shape","id":"sh/b6xkf6dc","slide":6,"bbox":[0,0,1280,160]}
+{"kind":"shape","id":"sh/0rqd4vmt","slide":6,"bbox":[0,150,1280,10]}
+{"kind":"textbox","id":"sh/tcj6tova","slide":6,"text":"Startup Logic","textPreview":"Startup Logic","textChars":13,"textLines":1,"bbox":[760,36,448,26]}
+{"kind":"textbox","id":"sh/idonyd0z","slide":6,"text":"إعدادات التشغيل ووضع المحاكاة","textPreview":"إعدادات التشغيل ووضع المحاكاة","textChars":29,"textLines":1,"bbox":[360,70,848,60]}
+{"kind":"textbox","id":"sh/byhgn29g","slide":6,"text":"VOLT Educational Robot | 6/10","textPreview":"VOLT Educational Robot | 6/10","textChars":29,"textLines":1,"bbox":[72,670,1136,24]}
+{"kind":"shape","id":"sh/0je9cvix","slide":6,"bbox":[72,184,640,420]}
+{"kind":"shape","id":"sh/t47y1kre","slide":6,"bbox":[72,184,640,42]}
+{"kind":"textbox","id":"sh/i9s36hcr","slide":6,"text":"app.py - startup configuration","textPreview":"app.py - startup configuration","textChars":30,"textLines":1,"bbox":[94,202,596,22]}
+{"kind":"textbox","id":"sh/bulwval8","slide":6,"text":"if os.environ.get('ROBOT_PORT'):\n    ROBOT_PORT = os.environ['ROBOT_PORT']\nelif platform.system() == 'Windows':\n    ROBOT_PORT = 'COM4'\nelse:\n    ROBOT_PORT = None  # Simulation mode\n\nrobot = BluetoothRobot(port=ROBOT_PORT)\n\nMODEL_EN_PATH = os.path.join(BASE_DIR, 'vosk-model-en')\nMODEL_AR_PATH = os.path.join(BASE_DIR, 'vosk-model-ar')\n\nif os.path.exists(MODEL_EN_PATH):\n    vosk_model_en = Model(MODEL_EN_PATH)\nif os.path.exists(MODEL_AR_PATH):\n    vosk_model_ar = Model(MODEL_AR_PATH)","textPreview":"if os.environ.get('ROBOT_PORT'): |     ROBOT_PORT = os.environ['ROBOT_PORT'] | elif platform.system() == 'Windows': |     ROBOT_PORT = 'C...","textChars":487,"textLines":16,"bbox":[94,236,596,354]}
+{"kind":"shape","id":"sh/j6tovaho","slide":6,"bbox":[756,190,452,176]}
+{"kind":"shape","id":"sh/ulwval87","slide":6,"bbox":[756,190,10,176]}
+{"kind":"textbox","id":"sh/1cfa9w3m","slide":6,"text":"نقطة قوية في المشروع","textPreview":"نقطة قوية في المشروع","textChars":20,"textLines":1,"bbox":[780,208,404,30]}
+{"kind":"textbox","id":"sh/crmhk3q5","slide":6,"text":"الكود لا يعتمد على وجود الروبوت طوال الوقت. لو منفذ ESP32 غير متاح، يدخل النظام في Simulation Mode، وده يساعد في اختبار الواجهة والمنطق بدون هاردوير.","textPreview":"الكود لا يعتمد على وجود الروبوت طوال الوقت. لو منفذ ESP32 غير متاح، يدخل النظام في Simulation Mode، وده يساعد في اختبار الواجهة والمنطق ب...","textChars":149,"textLines":1,"bbox":[790,248,384,104]}
+{"kind":"shape","id":"sh/ji5snelo","slide":6,"bbox":[756,402,452,176]}
+{"kind":"shape","id":"sh/uxc3ylc7","slide":6,"bbox":[756,402,10,176]}
+{"kind":"textbox","id":"sh/1kre1w7m","slide":6,"text":"تحميل نماذج Vosk","textPreview":"تحميل نماذج Vosk","textChars":16,"textLines":1,"bbox":[780,420,404,30]}
+{"kind":"textbox","id":"sh/c3ylc7u5","slide":6,"text":"الكود يفحص وجود موديل عربي وموديل إنجليزي عند التشغيل، وبكده يقدر يدعم أوامر صوتية بلغتين حسب اختيار المستخدم.","textPreview":"الكود يفحص وجود موديل عربي وموديل إنجليزي عند التشغيل، وبكده يقدر يدعم أوامر صوتية بلغتين حسب اختيار المستخدم.","textChars":110,"textLines":1,"bbox":[790,460,384,104]}
+{"kind":"notes","id":"nt/4pidhj","slide":6,"text":""}
+{"kind":"slide","id":"sl/3o4znf","slide":7,"title":"Data Layer","textShapes":9}
+{"kind":"shape","id":"sh/eloj2t83","slide":7,"bbox":[0,0,1280,160]}
+{"kind":"shape","id":"sh/lc7u54zi","slide":7,"bbox":[0,150,1280,10]}
+{"kind":"textbox","id":"sh/wra5gbq1","slide":7,"text":"Data Layer","textPreview":"Data Layer","textChars":10,"textLines":1,"bbox":[760,36,448,26]}
+{"kind":"textbox","id":"sh/7u54zido","slide":7,"text":"SQLite: تخزين الأوامر والمواقع","textPreview":"SQLite: تخزين الأوامر والمواقع","textChars":30,"textLines":1,"bbox":[360,70,848,60]}
+{"kind":"textbox","id":"sh/ed8bat47","slide":7,"text":"VOLT Educational Robot | 7/10","textPreview":"VOLT Educational Robot | 7/10","textChars":29,"textLines":1,"bbox":[72,670,1136,24]}
+{"kind":"shape","id":"sh/l0rqd4vm","slide":7,"bbox":[72,184,640,420]}
+{"kind":"shape","id":"sh/wfyxobm5","slide":7,"bbox":[72,184,640,42]}
+{"kind":"textbox","id":"sh/7mp0bi9s","slide":7,"text":"app.py - database schema and query","textPreview":"app.py - database schema and query","textChars":34,"textLines":1,"bbox":[94,202,596,22]}
+{"kind":"textbox","id":"sh/e1w7mp0b","slide":7,"text":"conn = sqlite3.connect(DB_PATH)\ncursor = conn.cursor()\n\ncursor.execute('''CREATE TABLE IF NOT EXISTS windows_commands\n                  (id INTEGER PRIMARY KEY AUTOINCREMENT,\n                   question TEXT UNIQUE,\n                   answer TEXT)''')\n\ncursor.execute('''CREATE TABLE IF NOT EXISTS locations\n                  (id INTEGER PRIMARY KEY AUTOINCREMENT,\n                   name TEXT,\n                   description TEXT,\n                   password TEXT)''')\n\ncursor.execute('SELECT description FROM locations WHERE id = ?',\n               (room_id,))\nrow = cursor.fetchone()\ndesc = row[0] if row else \"Location not found\"","textPreview":"conn = sqlite3.connect(DB_PATH) | cursor = conn.cursor() |  | cursor.execute('''CREATE TABLE IF NOT EXISTS windows_commands |            ...","textChars":633,"textLines":18,"bbox":[94,236,596,354]}
+{"kind":"shape","id":"sh/0rqd4vmt","slide":7,"bbox":[756,184,452,420]}
+{"kind":"textbox","id":"sh/tcj6tova","slide":7,"text":"لماذا SQLite؟","textPreview":"لماذا SQLite؟","textChars":13,"textLines":1,"bbox":[792,222,380,34]}
+{"kind":"shape","id":"sh/il0rqd4v","slide":7,"bbox":[1094,309,9,9]}
+{"kind":"textbox","id":"sh/b6xkf6dc","slide":7,"text":"قاعدة محلية خفيفة لا تحتاج سيرفر خارجي.","textPreview":"قاعدة محلية خفيفة لا تحتاج سيرفر خارجي.","textChars":39,"textLines":1,"bbox":[812,300,266,52]}
+{"kind":"shape","id":"sh/0je9cvix","slide":7,"bbox":[1094,381,9,9]}
+{"kind":"textbox","id":"sh/t47y1kre","slide":7,"text":"مناسبة لتخزين أسئلة الشات، إعدادات الصوت، والمواقع.","textPreview":"مناسبة لتخزين أسئلة الشات، إعدادات الصوت، والمواقع.","textChars":51,"textLines":1,"bbox":[812,372,266,62]}
+{"kind":"shape","id":"sh/idonyd0z","slide":7,"bbox":[1094,465,9,9]}
+{"kind":"textbox","id":"sh/byhgn29g","slide":7,"text":"استخدام ? داخل SQL يحمي الاستعلام من تركيب النصوص بشكل غير آمن.","textPreview":"استخدام ? داخل SQL يحمي الاستعلام من تركيب النصوص بشكل غير آمن.","textChars":63,"textLines":1,"bbox":[812,456,266,72]}
+{"kind":"notes","id":"nt/3o4znf","slide":7,"text":""}
+{"kind":"slide","id":"sl/e1inok","slide":8,"title":"Speech Recognition","textShapes":10}
+{"kind":"shape","id":"sh/vmtwra5g","slide":8,"bbox":[0,0,1280,160]}
+{"kind":"shape","id":"sh/o7qpg3ex","slide":8,"bbox":[0,150,1280,10]}
+{"kind":"textbox","id":"sh/dsji5sne","slide":8,"text":"Speech Recognition","textPreview":"Speech Recognition","textChars":18,"textLines":1,"bbox":[760,36,448,26]}
+{"kind":"textbox","id":"sh/6dcbulwv","slide":8,"text":"من صوت المستخدم إلى نص قابل للمعالجة","textPreview":"من صوت المستخدم إلى نص قابل للمعالجة","textChars":36,"textLines":1,"bbox":[360,70,848,60]}
+{"kind":"textbox","id":"sh/vy90je9c","slide":8,"text":"VOLT Educational Robot | 8/10","textPreview":"VOLT Educational Robot | 8/10","textChars":29,"textLines":1,"bbox":[72,670,1136,24]}
+{"kind":"shape","id":"sh/oj2t83it","slide":8,"bbox":[72,184,642,420]}
+{"kind":"shape","id":"sh/d4vmtwra","slide":8,"bbox":[72,184,642,42]}
+{"kind":"textbox","id":"sh/6hcrmhk3","slide":8,"text":"app.py - audio capture and Vosk","textPreview":"app.py - audio capture and Vosk","textChars":31,"textLines":1,"bbox":[94,202,598,22]}
+{"kind":"textbox","id":"sh/z25kb6xk","slide":8,"text":"fs = 16000\nseconds = 1.8\nrecording = sd.rec(int(seconds * fs),\n                   samplerate=fs,\n                   channels=1,\n                   dtype='int16')\nsd.wait()\nwavfile.write(filename, fs, recording)\n\nwith open(filename, \"rb\") as f:\n    audio_data = f.read()\n    if selected_lang == 'ar' and vosk_model_ar:\n        rec = KaldiRecognizer(vosk_model_ar, fs)\n    else:\n        rec = KaldiRecognizer(vosk_model_en, fs)\n\n    rec.AcceptWaveform(audio_data)\n    text_clean = json.loads(rec.FinalResult()).get('text', '')","textPreview":"fs = 16000 | seconds = 1.8 | recording = sd.rec(int(seconds * fs), |                    samplerate=fs, |                    channels=1, |...","textChars":524,"textLines":18,"bbox":[94,236,598,354]}
+{"kind":"shape","id":"sh/vy90je9c","slide":8,"bbox":[758,184,450,420]}
+{"kind":"textbox","id":"sh/6dcbulwv","slide":8,"text":"مراحل المعالجة","textPreview":"مراحل المعالجة","textChars":14,"textLines":1,"bbox":[794,222,378,34]}
+{"kind":"shape","id":"sh/d4vmtwra","slide":8,"bbox":[1096,307,9,9]}
+{"kind":"textbox","id":"sh/oj2t83it","slide":8,"text":"تسجيل صوت المستخدم من الميكروفون.","textPreview":"تسجيل صوت المستخدم من الميكروفون.","textChars":33,"textLines":1,"bbox":[814,298,266,48]}
+{"kind":"shape","id":"sh/vmtwra5g","slide":8,"bbox":[1096,375,9,9]}
+{"kind":"textbox","id":"sh/61032lsz","slide":8,"text":"حفظ التسجيل بصيغة WAV مناسبة للمعالجة.","textPreview":"حفظ التسجيل بصيغة WAV مناسبة للمعالجة.","textChars":38,"textLines":1,"bbox":[814,366,266,54]}
+{"kind":"shape","id":"sh/dsji5sne","slide":8,"bbox":[1096,447,9,9]}
+{"kind":"textbox","id":"sh/o7qpg3ex","slide":8,"text":"اختيار موديل عربي أو إنجليزي حسب اللغة.","textPreview":"اختيار موديل عربي أو إنجليزي حسب اللغة.","textChars":39,"textLines":1,"bbox":[814,438,266,54]}
+{"kind":"shape","id":"sh/vahoza1g","slide":8,"bbox":[1096,519,9,9]}
+{"kind":"textbox","id":"sh/6tovahoz","slide":8,"text":"تحويل الصوت إلى text_clean لاستخدامه في البحث عن الأمر.","textPreview":"تحويل الصوت إلى text_clean لاستخدامه في البحث عن الأمر.","textChars":55,"textLines":1,"bbox":[814,510,266,62]}
+{"kind":"notes","id":"nt/e1inok","slide":8,"text":""}
+{"kind":"slide","id":"sl/ihle6h","slide":9,"title":"Command Response","textShapes":10}
+{"kind":"shape","id":"sh/2t83itgf","slide":9,"bbox":[0,0,1280,160]}
+{"kind":"shape","id":"sh/9knih4by","slide":9,"bbox":[0,150,1280,10]}
+{"kind":"textbox","id":"sh/kzupwb2h","slide":9,"text":"Command Response","textPreview":"Command Response","textChars":16,"textLines":1,"bbox":[760,36,448,26]}
+{"kind":"textbox","id":"sh/rqd4vmtw","slide":9,"text":"فهم الأمر وتحويل الرد إلى صوت","textPreview":"فهم الأمر وتحويل الرد إلى صوت","textChars":29,"textLines":1,"bbox":[360,70,848,60]}
+{"kind":"textbox","id":"sh/25kb6xkf","slide":9,"text":"VOLT Educational Robot | 9/10","textPreview":"VOLT Educational Robot | 9/10","textChars":29,"textLines":1,"bbox":[72,670,1136,24]}
+{"kind":"shape","id":"sh/9w3m94fu","slide":9,"bbox":[72,184,642,420]}
+{"kind":"shape","id":"sh/kb6xkf6d","slide":9,"bbox":[72,184,642,42]}
+{"kind":"textbox","id":"sh/r2p8nqxs","slide":9,"text":"app.py - command matching and speech response","textPreview":"app.py - command matching and speech response","textChars":45,"textLines":1,"bbox":[94,202,598,22]}
+{"kind":"textbox","id":"sh/2hwfyxob","slide":9,"text":"response_text = \"Command not registered\"\n\nif text_clean:\n    cursor.execute('SELECT question, answer FROM windows_commands')\n    all_commands = cursor.fetchall()\n\n    for db_question, db_answer in all_commands:\n        q_clean = db_question.lower().strip()\n        if q_clean in text_clean or text_clean in q_clean:\n            response_text = db_answer\n            break\n\nhas_internet = check_internet()\nif has_internet:\n    python_speak_online_gtts(response_text, selected_lang)\nelse:\n    python_speak_pure_offline(response_text, selected_lang)","textPreview":"response_text = \"Command not registered\" |  | if text_clean: |     cursor.execute('SELECT question, answer FROM windows_commands') |     ...","textChars":546,"textLines":17,"bbox":[94,236,598,354]}
+{"kind":"shape","id":"sh/crmhk3q5","slide":9,"bbox":[758,184,450,420]}
+{"kind":"textbox","id":"sh/1cfa9w3m","slide":9,"text":"ما الذي يحدث هنا؟","textPreview":"ما الذي يحدث هنا؟","textChars":17,"textLines":1,"bbox":[794,222,378,34]}
+{"kind":"shape","id":"sh/ulwval87","slide":9,"bbox":[1096,305,9,9]}
+{"kind":"textbox","id":"sh/j6tovaho","slide":9,"text":"النص الناتج من Vosk لا يتم الرد عليه مباشرة.","textPreview":"النص الناتج من Vosk لا يتم الرد عليه مباشرة.","textChars":44,"textLines":1,"bbox":[814,296,266,54]}
+{"kind":"shape","id":"sh/c3ylc7u5","slide":9,"bbox":[1096,377,9,9]}
+{"kind":"textbox","id":"sh/1kre1w7m","slide":9,"text":"الكود يبحث عن أقرب سؤال محفوظ في قاعدة البيانات.","textPreview":"الكود يبحث عن أقرب سؤال محفوظ في قاعدة البيانات.","textChars":48,"textLines":1,"bbox":[814,368,266,62]}
+{"kind":"shape","id":"sh/uxc3ylc7","slide":9,"bbox":[1096,459,9,9]}
+{"kind":"textbox","id":"sh/ji5snelo","slide":9,"text":"لو وجد إجابة، يحولها لصوت.","textPreview":"لو وجد إجابة، يحولها لصوت.","textChars":26,"textLines":1,"bbox":[814,450,266,48]}
+{"kind":"shape","id":"sh/8bat47y1","slide":9,"bbox":[1096,525,9,9]}
+{"kind":"textbox","id":"sh/1w7mp0bi","slide":9,"text":"gTTS يستخدم عند وجود إنترنت، و pyttsx3 يعمل كبديل Offline.","textPreview":"gTTS يستخدم عند وجود إنترنت، و pyttsx3 يعمل كبديل Offline.","textChars":58,"textLines":1,"bbox":[814,516,266,62]}
+{"kind":"notes","id":"nt/ihle6h","slide":9,"text":""}
+{"kind":"slide","id":"sl/6big4y","slide":10,"title":"ESP32 Handshake","textShapes":10}
+{"kind":"shape","id":"sh/36hcrmhk","slide":10,"bbox":[0,0,1280,160]}
+{"kind":"shape","id":"sh/wra5gbq1","slide":10,"bbox":[0,150,1280,10]}
+{"kind":"textbox","id":"sh/lc7u54zi","slide":10,"text":"ESP32 Handshake","textPreview":"ESP32 Handshake","textChars":15,"textLines":1,"bbox":[760,36,448,26]}
+{"kind":"textbox","id":"sh/ed8bat47","slide":10,"text":"إرسال الأمر واستقبال حالة الروبوت","textPreview":"إرسال الأمر واستقبال حالة الروبوت","textChars":33,"textLines":1,"bbox":[360,70,848,60]}
+{"kind":"textbox","id":"sh/7u54zido","slide":10,"text":"VOLT Educational Robot | 10/10","textPreview":"VOLT Educational Robot | 10/10","textChars":30,"textLines":1,"bbox":[72,670,1136,24]}
+{"kind":"shape","id":"sh/wfyxobm5","slide":10,"bbox":[72,184,610,420]}
+{"kind":"shape","id":"sh/l0rqd4vm","slide":10,"bbox":[72,184,610,42]}
+{"kind":"textbox","id":"sh/e1w7mp0b","slide":10,"text":"app.py + ESP32 communication protocol","textPreview":"app.py + ESP32 communication protocol","textChars":37,"textLines":1,"bbox":[94,202,566,22]}
+{"kind":"textbox","id":"sh/7mp0bi9s","slide":10,"text":"def robot_task(room_id):\n    global is_robot_busy\n    is_robot_busy = True\n\n    robot.send(1)          # move to location\n    while is_robot_busy:\n        msg = robot.read()\n        if msg == \"2\":\n            break          # arrived\n\n    python_speak_pure_offline(desc, 'en')\n\n    robot.send(3)          # return home\n    while is_robot_busy:\n        msg = robot.read()\n        if msg == \"0\":\n            break          # returned\n\n# ESP32 replies: 2 = arrived, 0 = returned","textPreview":"def robot_task(room_id): |     global is_robot_busy |     is_robot_busy = True |  |     robot.send(1)          # move to location |     w...","textChars":475,"textLines":19,"bbox":[94,236,566,354]}
+{"kind":"shape","id":"sh/zed8v6ps","slide":10,"bbox":[724,184,484,420]}
+{"kind":"textbox","id":"sh/6xkf6dcb","slide":10,"text":"الخلاصة التقنية","textPreview":"الخلاصة التقنية","textChars":15,"textLines":1,"bbox":[760,222,410,34]}
+{"kind":"shape","id":"sh/hk3q5o7q","slide":10,"bbox":[1094,305,9,9]}
+{"kind":"textbox","id":"sh/oza1gvy9","slide":10,"text":"Python يمثل طبقة التحكم المركزية.","textPreview":"Python يمثل طبقة التحكم المركزية.","textChars":33,"textLines":1,"bbox":[782,296,296,48]}
+{"kind":"shape","id":"sh/zqtcj6to","slide":10,"bbox":[1094,373,9,9]}
+{"kind":"textbox","id":"sh/65wjudg7","slide":10,"text":"Flask يفتح التحكم من خلال واجهة ويب.","textPreview":"Flask يفتح التحكم من خلال واجهة ويب.","textChars":36,"textLines":1,"bbox":[782,364,296,48]}
+{"kind":"shape","id":"sh/hwfyxobm","slide":10,"bbox":[1094,441,9,9]}
+{"kind":"textbox","id":"sh/obm58z25","slide":10,"text":"Vosk و TTS يضيفان التفاعل الصوتي.","textPreview":"Vosk و TTS يضيفان التفاعل الصوتي.","textChars":33,"textLines":1,"bbox":[782,432,296,48]}
+{"kind":"shape","id":"sh/zupwb2hw","slide":10,"bbox":[1094,509,9,9]}
+{"kind":"textbox","id":"sh/a9w3m94f","slide":10,"text":"SQLite يحفظ البيانات، و ESP32 ينفذ الحركة الفعلية.","textPreview":"SQLite يحفظ البيانات، و ESP32 ينفذ الحركة الفعلية.","textChars":50,"textLines":1,"bbox":[782,500,296,62]}
+{"kind":"notes","id":"nt/6big4y","slide":10,"text":""}

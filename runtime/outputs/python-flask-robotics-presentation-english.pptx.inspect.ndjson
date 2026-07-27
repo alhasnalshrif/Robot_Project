@@ -1,0 +1,239 @@
+{"kind":"deck","id":"pr/j7n6gl","name":"Deck"}
+{"kind":"layout","layoutId":"942508ac-8f6d-440c-91a0-08cb2af689b5","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"f40c5fe0-3166-4f63-9a2b-8fdf75ddd843","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/pp4e5v","slide":1,"title":"VOLT","textShapes":12}
+{"kind":"shape","id":"sh/6tovahoz","slide":1,"bbox":[0,0,420,720]}
+{"kind":"shape","id":"sh/dg7adsji","slide":1,"bbox":[76,116,270,270]}
+{"kind":"textbox","id":"sh/ovahoza1","slide":1,"text":"VOLT","textPreview":"VOLT","textChars":4,"textLines":1,"bbox":[106,202,210,70]}
+{"kind":"textbox","id":"sh/z25kb6xk","slide":1,"text":"Educational Robot","textPreview":"Educational Robot","textChars":17,"textLines":1,"bbox":[94,284,236,34]}
+{"kind":"shape","id":"sh/6hcrmhk3","slide":1,"bbox":[472,92,720,246]}
+{"kind":"textbox","id":"sh/d8v6psfi","slide":1,"text":"Python Backend & Libraries","textPreview":"Python Backend & Libraries","textChars":26,"textLines":1,"bbox":[510,122,640,54]}
+{"kind":"textbox","id":"sh/onyd0z61","slide":1,"text":"This section explains how Python, Flask, and the supporting libraries form the software backbone of the VOLT Educational Robot.","textPreview":"This section explains how Python, Flask, and the supporting libraries form the software backbone of the VOLT Educational Robot.","textChars":127,"textLines":1,"bbox":[520,204,620,66]}
+{"kind":"textbox","id":"sh/vy90je9c","slide":1,"text":"The backend connects the web interface, voice processing, local data storage, and ESP32 communication into one controlled workflow.","textPreview":"The backend connects the web interface, voice processing, local data storage, and ESP32 communication into one controlled workflow.","textChars":131,"textLines":1,"bbox":[520,282,620,48]}
+{"kind":"shape","id":"sh/6dcbulwv","slide":1,"bbox":[1010,410,150,42]}
+{"kind":"textbox","id":"sh/4zidonyd","slide":1,"text":"Web Control","textPreview":"Web Control","textChars":11,"textLines":1,"bbox":[1022,419,126,24]}
+{"kind":"shape","id":"sh/xkf6dcbu","slide":1,"bbox":[830,410,150,42]}
+{"kind":"textbox","id":"sh/mtwra5gb","slide":1,"text":"Voice AI","textPreview":"Voice AI","textChars":8,"textLines":1,"bbox":[842,419,126,24]}
+{"kind":"shape","id":"sh/fepkzupw","slide":1,"bbox":[650,410,150,42]}
+{"kind":"textbox","id":"sh/4r65wjud","slide":1,"text":"Data Layer","textPreview":"Data Layer","textChars":10,"textLines":1,"bbox":[662,419,126,24]}
+{"kind":"shape","id":"sh/xc3ylc7u","slide":1,"bbox":[470,410,150,42]}
+{"kind":"textbox","id":"sh/mlkjm1cf","slide":1,"text":"Hardware Link","textPreview":"Hardware Link","textChars":13,"textLines":1,"bbox":[482,419,126,24]}
+{"kind":"shape","id":"sh/f6dcbulw","slide":1,"bbox":[472,512,720,116]}
+{"kind":"shape","id":"sh/4fu18jqh","slide":1,"bbox":[472,512,10,116]}
+{"kind":"textbox","id":"sh/x0nuxc3y","slide":1,"text":"Presentation Focus","textPreview":"Presentation Focus","textChars":18,"textLines":1,"bbox":[500,530,664,30]}
+{"kind":"textbox","id":"sh/h4byhgn2","slide":1,"text":"Why Python was selected, how Flask exposes the interface, and how libraries such as Vosk, SQLite, gTTS, pyttsx3, threading, and pyserial work together inside the robot system.","textPreview":"Why Python was selected, how Flask exposes the interface, and how libraries such as Vosk, SQLite, gTTS, pyttsx3, threading, and pyserial ...","textChars":175,"textLines":1,"bbox":[500,570,664,44]}
+{"kind":"textbox","id":"sh/sji5snel","slide":1,"text":"VOLT Educational Robot | 1/10","textPreview":"VOLT Educational Robot | 1/10","textChars":29,"textLines":1,"bbox":[72,670,1136,24]}
+{"kind":"notes","id":"nt/pp4e5v","slide":1,"text":""}
+{"kind":"slide","id":"sl/h6umeh","slide":2,"title":"Technology Choice","textShapes":15}
+{"kind":"shape","id":"sh/lszqtcj6","slide":2,"bbox":[0,0,1280,160]}
+{"kind":"shape","id":"sh/a5gbq1or","slide":2,"bbox":[0,150,1280,10]}
+{"kind":"textbox","id":"sh/3m94fu18","slide":2,"text":"Technology Choice","textPreview":"Technology Choice","textChars":17,"textLines":1,"bbox":[72,36,520,26]}
+{"kind":"textbox","id":"sh/sji5snel","slide":2,"text":"Why Python and Flask?","textPreview":"Why Python and Flask?","textChars":21,"textLines":1,"bbox":[72,70,1050,60]}
+{"kind":"textbox","id":"sh/h4byhgn2","slide":2,"text":"VOLT Educational Robot | 2/10","textPreview":"VOLT Educational Robot | 2/10","textChars":29,"textLines":1,"bbox":[72,670,1136,24]}
+{"kind":"shape","id":"sh/adsji5sn","slide":2,"bbox":[72,190,350,390]}
+{"kind":"shape","id":"sh/3ylc7u54","slide":2,"bbox":[465,190,350,390]}
+{"kind":"shape","id":"sh/svu9knih","slide":2,"bbox":[858,190,350,390]}
+{"kind":"textbox","id":"sh/hgn29gr2","slide":2,"text":"Python","textPreview":"Python","textChars":6,"textLines":1,"bbox":[112,226,270,40]}
+{"kind":"shape","id":"sh/tgfmlkjm","slide":2,"bbox":[118,316,9,9]}
+{"kind":"textbox","id":"sh/4vmtwra5","slide":2,"text":"Widely used in AI, robotics, automation, and rapid prototyping.","textPreview":"Widely used in AI, robotics, automation, and rapid prototyping.","textChars":63,"textLines":1,"bbox":[144,306,224,70]}
+{"kind":"shape","id":"sh/bat47y1k","slide":2,"bbox":[118,406,9,9]}
+{"kind":"textbox","id":"sh/mp0bi9s3","slide":2,"text":"Readable syntax makes the backend easier to explain and maintain.","textPreview":"Readable syntax makes the backend easier to explain and maintain.","textChars":65,"textLines":1,"bbox":[144,396,224,70]}
+{"kind":"shape","id":"sh/tsvu9kni","slide":2,"bbox":[118,496,9,9]}
+{"kind":"textbox","id":"sh/47y1kre1","slide":2,"text":"Rich ecosystem for audio, databases, web APIs, and hardware control.","textPreview":"Rich ecosystem for audio, databases, web APIs, and hardware control.","textChars":68,"textLines":1,"bbox":[144,486,224,70]}
+{"kind":"textbox","id":"sh/bm58z25k","slide":2,"text":"Flask","textPreview":"Flask","textChars":5,"textLines":1,"bbox":[505,226,270,40]}
+{"kind":"shape","id":"sh/m1cfa9w3","slide":2,"bbox":[510,316,9,9]}
+{"kind":"textbox","id":"sh/twra5gbq","slide":2,"text":"Lightweight framework for pages, forms, and API endpoints.","textPreview":"Lightweight framework for pages, forms, and API endpoints.","textChars":58,"textLines":1,"bbox":[536,306,224,70]}
+{"kind":"shape","id":"sh/4byhgn29","slide":2,"bbox":[510,406,9,9]}
+{"kind":"textbox","id":"sh/0je9cvix","slide":2,"text":"Integrates directly with Python functions and libraries.","textPreview":"Integrates directly with Python functions and libraries.","textChars":56,"textLines":1,"bbox":[536,396,224,70]}
+{"kind":"shape","id":"sh/t47y1kre","slide":2,"bbox":[510,496,9,9]}
+{"kind":"textbox","id":"sh/idonyd0z","slide":2,"text":"Returns JSON responses that the web interface can react to.","textPreview":"Returns JSON responses that the web interface can react to.","textChars":59,"textLines":1,"bbox":[536,486,224,70]}
+{"kind":"textbox","id":"sh/byhgn29g","slide":2,"text":"Project Impact","textPreview":"Project Impact","textChars":14,"textLines":1,"bbox":[898,226,270,40]}
+{"kind":"shape","id":"sh/0rqd4vmt","slide":2,"bbox":[904,316,9,9]}
+{"kind":"textbox","id":"sh/tcj6tova","slide":2,"text":"One backend layer manages voice, data, navigation, and hardware signals.","textPreview":"One backend layer manages voice, data, navigation, and hardware signals.","textChars":72,"textLines":1,"bbox":[930,306,224,80]}
+{"kind":"shape","id":"sh/il0rqd4v","slide":2,"bbox":[904,416,9,9]}
+{"kind":"textbox","id":"sh/b6xkf6dc","slide":2,"text":"Simulation mode supports testing without the physical robot.","textPreview":"Simulation mode supports testing without the physical robot.","textChars":60,"textLines":1,"bbox":[930,406,224,70]}
+{"kind":"shape","id":"sh/032lszqt","slide":2,"bbox":[904,506,9,9]}
+{"kind":"textbox","id":"sh/tovahoza","slide":2,"text":"The system can be expanded by adding new routes or commands.","textPreview":"The system can be expanded by adding new routes or commands.","textChars":60,"textLines":1,"bbox":[930,496,224,70]}
+{"kind":"notes","id":"nt/h6umeh","slide":2,"text":""}
+{"kind":"slide","id":"sl/bo0pjj","slide":3,"title":"Architecture","textShapes":15}
+{"kind":"shape","id":"sh/vahoza1g","slide":3,"bbox":[0,0,1280,160]}
+{"kind":"shape","id":"sh/ovahoza1","slide":3,"bbox":[0,150,1280,10]}
+{"kind":"textbox","id":"sh/dg7adsji","slide":3,"text":"Architecture","textPreview":"Architecture","textChars":12,"textLines":1,"bbox":[72,36,520,26]}
+{"kind":"textbox","id":"sh/6hcrmhk3","slide":3,"text":"Backend System Flow","textPreview":"Backend System Flow","textChars":19,"textLines":1,"bbox":[72,70,1050,60]}
+{"kind":"textbox","id":"sh/z25kb6xk","slide":3,"text":"VOLT Educational Robot | 3/10","textPreview":"VOLT Educational Robot | 3/10","textChars":29,"textLines":1,"bbox":[72,670,1136,24]}
+{"kind":"shape","id":"sh/onyd0z61","slide":3,"bbox":[92,210,170,116]}
+{"kind":"textbox","id":"sh/d8v6psfi","slide":3,"text":"User Interface","textPreview":"User Interface","textChars":14,"textLines":1,"bbox":[104,238,146,28]}
+{"kind":"textbox","id":"sh/6dcbulwv","slide":3,"text":"HTML / buttons / forms","textPreview":"HTML / buttons / forms","textChars":22,"textLines":1,"bbox":[104,280,146,24]}
+{"kind":"shape","id":"sh/vy90je9c","slide":3,"bbox":[302,210,170,116]}
+{"kind":"textbox","id":"sh/nuxc3ylc","slide":3,"text":"Flask Routes","textPreview":"Flask Routes","textChars":12,"textLines":1,"bbox":[314,238,146,28]}
+{"kind":"textbox","id":"sh/y90je9cv","slide":3,"text":"requests + JSON","textPreview":"requests + JSON","textChars":15,"textLines":1,"bbox":[314,280,146,24]}
+{"kind":"shape","id":"sh/5wjudg7a","slide":3,"bbox":[512,210,170,116]}
+{"kind":"textbox","id":"sh/gbq1oryt","slide":3,"text":"Python Logic","textPreview":"Python Logic","textChars":12,"textLines":1,"bbox":[524,238,146,28]}
+{"kind":"textbox","id":"sh/n29gr2p8","slide":3,"text":"voice + DB + state","textPreview":"voice + DB + state","textChars":18,"textLines":1,"bbox":[524,280,146,24]}
+{"kind":"shape","id":"sh/yhgn29gr","slide":3,"bbox":[722,210,170,116]}
+{"kind":"textbox","id":"sh/58z25kb6","slide":3,"text":"SQLite","textPreview":"SQLite","textChars":6,"textLines":1,"bbox":[734,238,146,28]}
+{"kind":"textbox","id":"sh/gn29gr2p","slide":3,"text":"commands + locations","textPreview":"commands + locations","textChars":20,"textLines":1,"bbox":[734,280,146,24]}
+{"kind":"shape","id":"sh/neloj2t8","slide":3,"bbox":[932,210,170,116]}
+{"kind":"textbox","id":"sh/ytsvu9kn","slide":3,"text":"ESP32 Robot","textPreview":"ESP32 Robot","textChars":11,"textLines":1,"bbox":[944,238,146,28]}
+{"kind":"textbox","id":"sh/2x4nap4r","slide":3,"text":"serial / Bluetooth","textPreview":"serial / Bluetooth","textChars":18,"textLines":1,"bbox":[944,280,146,24]}
+{"kind":"shape","id":"sh/vixczed8","slide":3,"bbox":[262,246,42,38]}
+{"kind":"shape","id":"sh/k3q5o7qp","slide":3,"bbox":[472,246,42,38]}
+{"kind":"shape","id":"sh/donyd0z6","slide":3,"bbox":[682,246,42,38]}
+{"kind":"shape","id":"sh/6psfil0r","slide":3,"bbox":[892,246,42,38]}
+{"kind":"shape","id":"sh/val87ed8","slide":3,"bbox":[140,408,1000,132]}
+{"kind":"shape","id":"sh/kre1w7mp","slide":3,"bbox":[140,408,10,132]}
+{"kind":"textbox","id":"sh/dcbulwva","slide":3,"text":"How the backend coordinates the robot","textPreview":"How the backend coordinates the robot","textChars":37,"textLines":1,"bbox":[168,426,944,30]}
+{"kind":"textbox","id":"sh/2lszqtcj","slide":3,"text":"A request starts from the interface, moves through Flask, is handled by Python logic, reads or updates SQLite when needed, and finally sends a simple command to ESP32 for physical execution.","textPreview":"A request starts from the interface, moves through Flask, is handled by Python logic, reads or updates SQLite when needed, and finally se...","textChars":190,"textLines":1,"bbox":[168,466,944,60]}
+{"kind":"notes","id":"nt/bo0pjj","slide":3,"text":""}
+{"kind":"slide","id":"sl/x8ez49","slide":4,"title":"Libraries","textShapes":21}
+{"kind":"shape","id":"sh/a5gbq1or","slide":4,"bbox":[0,0,1280,160]}
+{"kind":"shape","id":"sh/lszqtcj6","slide":4,"bbox":[0,150,1280,10]}
+{"kind":"textbox","id":"sh/s72x4nap","slide":4,"text":"Libraries","textPreview":"Libraries","textChars":9,"textLines":1,"bbox":[72,36,520,26]}
+{"kind":"textbox","id":"sh/3ylc7u54","slide":4,"text":"Library Map: What Each Package Does","textPreview":"Library Map: What Each Package Does","textChars":35,"textLines":1,"bbox":[72,70,1050,60]}
+{"kind":"textbox","id":"sh/adsji5sn","slide":4,"text":"VOLT Educational Robot | 4/10","textPreview":"VOLT Educational Robot | 4/10","textChars":29,"textLines":1,"bbox":[72,670,1136,24]}
+{"kind":"shape","id":"sh/h4byhgn2","slide":4,"bbox":[110,184,1060,416]}
+{"kind":"textbox","id":"sh/sji5snel","slide":4,"text":"Library","textPreview":"Library","textChars":7,"textLines":1,"bbox":[160,210,250,30]}
+{"kind":"textbox","id":"sh/za1gvy90","slide":4,"text":"Role inside VOLT","textPreview":"Role inside VOLT","textChars":16,"textLines":1,"bbox":[450,210,620,30]}
+{"kind":"textbox","id":"sh/ap4r65wj","slide":4,"text":"Flask","textPreview":"Flask","textChars":5,"textLines":1,"bbox":[160,254,260,24]}
+{"kind":"textbox","id":"sh/0je9cvix","slide":4,"text":"Web server, templates, routes, API responses","textPreview":"Web server, templates, routes, API responses","textChars":44,"textLines":1,"bbox":[470,254,620,24]}
+{"kind":"shape","id":"sh/t47y1kre","slide":4,"bbox":[140,289,1000,32]}
+{"kind":"textbox","id":"sh/idonyd0z","slide":4,"text":"Vosk","textPreview":"Vosk","textChars":4,"textLines":1,"bbox":[160,294,260,24]}
+{"kind":"textbox","id":"sh/byhgn29g","slide":4,"text":"Offline speech recognition for Arabic and English models","textPreview":"Offline speech recognition for Arabic and English models","textChars":56,"textLines":1,"bbox":[470,294,620,24]}
+{"kind":"textbox","id":"sh/0rqd4vmt","slide":4,"text":"sounddevice + scipy","textPreview":"sounddevice + scipy","textChars":19,"textLines":1,"bbox":[160,334,260,24]}
+{"kind":"textbox","id":"sh/tcj6tova","slide":4,"text":"Microphone recording and WAV file generation","textPreview":"Microphone recording and WAV file generation","textChars":44,"textLines":1,"bbox":[470,334,620,24]}
+{"kind":"shape","id":"sh/il0rqd4v","slide":4,"bbox":[140,369,1000,32]}
+{"kind":"textbox","id":"sh/b6xkf6dc","slide":4,"text":"gTTS + pyttsx3","textPreview":"gTTS + pyttsx3","textChars":14,"textLines":1,"bbox":[160,374,260,24]}
+{"kind":"textbox","id":"sh/032lszqt","slide":4,"text":"Online and offline text-to-speech fallback","textPreview":"Online and offline text-to-speech fallback","textChars":42,"textLines":1,"bbox":[470,374,620,24]}
+{"kind":"textbox","id":"sh/tovahoza","slide":4,"text":"sqlite3 + json","textPreview":"sqlite3 + json","textChars":14,"textLines":1,"bbox":[160,414,260,24]}
+{"kind":"textbox","id":"sh/tgfmlkjm","slide":4,"text":"Local structured storage for commands and portal data","textPreview":"Local structured storage for commands and portal data","textChars":53,"textLines":1,"bbox":[470,414,620,24]}
+{"kind":"shape","id":"sh/4vmtwra5","slide":4,"bbox":[140,449,1000,32]}
+{"kind":"textbox","id":"sh/bat47y1k","slide":4,"text":"pyserial","textPreview":"pyserial","textChars":8,"textLines":1,"bbox":[160,454,260,24]}
+{"kind":"textbox","id":"sh/mp0bi9s3","slide":4,"text":"Serial communication with the ESP32 controller","textPreview":"Serial communication with the ESP32 controller","textChars":46,"textLines":1,"bbox":[470,454,620,24]}
+{"kind":"textbox","id":"sh/tsvu9kni","slide":4,"text":"threading","textPreview":"threading","textChars":9,"textLines":1,"bbox":[160,494,260,24]}
+{"kind":"textbox","id":"sh/47y1kre1","slide":4,"text":"Long-running robot tasks without freezing the web app","textPreview":"Long-running robot tasks without freezing the web app","textChars":53,"textLines":1,"bbox":[470,494,620,24]}
+{"kind":"shape","id":"sh/bm58z25k","slide":4,"bbox":[140,529,1000,32]}
+{"kind":"textbox","id":"sh/m1cfa9w3","slide":4,"text":"pygame","textPreview":"pygame","textChars":6,"textLines":1,"bbox":[160,534,260,24]}
+{"kind":"textbox","id":"sh/twra5gbq","slide":4,"text":"Playback of generated MP3 speech responses","textPreview":"Playback of generated MP3 speech responses","textChars":42,"textLines":1,"bbox":[470,534,620,24]}
+{"kind":"notes","id":"nt/x8ez49","slide":4,"text":""}
+{"kind":"slide","id":"sl/qis7al","slide":5,"title":"Web Layer","textShapes":10}
+{"kind":"shape","id":"sh/d0z61032","slide":5,"bbox":[0,0,1280,160]}
+{"kind":"shape","id":"sh/29gr2p8n","slide":5,"bbox":[0,150,1280,10]}
+{"kind":"textbox","id":"sh/vu9knih4","slide":5,"text":"Web Layer","textPreview":"Web Layer","textChars":9,"textLines":1,"bbox":[72,36,520,26]}
+{"kind":"textbox","id":"sh/knih4byh","slide":5,"text":"Flask Routes: Connecting the UI to Python","textPreview":"Flask Routes: Connecting the UI to Python","textChars":41,"textLines":1,"bbox":[72,70,1050,60]}
+{"kind":"textbox","id":"sh/d8bat47y","slide":5,"text":"VOLT Educational Robot | 5/10","textPreview":"VOLT Educational Robot | 5/10","textChars":29,"textLines":1,"bbox":[72,670,1136,24]}
+{"kind":"shape","id":"sh/2lszqtcj","slide":5,"bbox":[72,184,608,420]}
+{"kind":"shape","id":"sh/v6psfil0","slide":5,"bbox":[72,184,608,42]}
+{"kind":"textbox","id":"sh/kre1w7mp","slide":5,"text":"app.py - route/controller example","textPreview":"app.py - route/controller example","textChars":33,"textLines":1,"bbox":[94,202,564,22]}
+{"kind":"textbox","id":"sh/dcbulwva","slide":5,"text":"app = Flask(__name__)\n\n@app.route('/navigation')\ndef navigation_page():\n    return render_template('robot_navigation.html')\n\n@app.route('/go-to-location/<int:room_id>', methods=['POST'])\ndef go_to_location(room_id):\n    global is_robot_busy\n    if is_robot_busy:\n        return jsonify({\"status\": \"error\",\n                        \"message\": \"Robot is busy!\"})\n\n    is_robot_busy = True\n    threading.Thread(target=robot_task,\n                     args=(room_id,)).start()\n    return jsonify({\"status\": \"success\"})","textPreview":"app = Flask(__name__) |  | @app.route('/navigation') | def navigation_page(): |     return render_template('robot_navigation.html') |  | ...","textChars":513,"textLines":17,"bbox":[94,236,564,354]}
+{"kind":"shape","id":"sh/lszqtcj6","slide":5,"bbox":[724,184,484,420]}
+{"kind":"textbox","id":"sh/s72x4nap","slide":5,"text":"What this code proves","textPreview":"What this code proves","textChars":21,"textLines":1,"bbox":[760,222,410,34]}
+{"kind":"shape","id":"sh/3m94fu18","slide":5,"bbox":[782,302,9,9]}
+{"kind":"textbox","id":"sh/a5gbq1or","slide":5,"text":"Every page or action is mapped to a Python function.","textPreview":"Every page or action is mapped to a Python function.","textChars":52,"textLines":1,"bbox":[808,292,304,52]}
+{"kind":"shape","id":"sh/h4byhgn2","slide":5,"bbox":[782,372,9,9]}
+{"kind":"textbox","id":"sh/sji5snel","slide":5,"text":"The navigation interface is served as an HTML template.","textPreview":"The navigation interface is served as an HTML template.","textChars":55,"textLines":1,"bbox":[808,362,304,52]}
+{"kind":"shape","id":"sh/3ylc7u54","slide":5,"bbox":[782,442,9,9]}
+{"kind":"textbox","id":"sh/adsji5sn","slide":5,"text":"The busy flag prevents two movement commands from running at once.","textPreview":"The busy flag prevents two movement commands from running at once.","textChars":66,"textLines":1,"bbox":[808,432,304,62]}
+{"kind":"shape","id":"sh/hgn29gr2","slide":5,"bbox":[782,526,9,9]}
+{"kind":"textbox","id":"sh/svu9knih","slide":5,"text":"A background thread lets the robot move while the web app remains responsive.","textPreview":"A background thread lets the robot move while the web app remains responsive.","textChars":77,"textLines":1,"bbox":[808,516,304,62]}
+{"kind":"notes","id":"nt/qis7al","slide":5,"text":""}
+{"kind":"slide","id":"sl/rub3nn","slide":6,"title":"Configuration","textShapes":9}
+{"kind":"shape","id":"sh/gfmlkjm1","slide":6,"bbox":[0,0,1280,160]}
+{"kind":"shape","id":"sh/rytsvu9k","slide":6,"bbox":[0,150,1280,10]}
+{"kind":"textbox","id":"sh/yd0z6103","slide":6,"text":"Configuration","textPreview":"Configuration","textChars":13,"textLines":1,"bbox":[72,36,520,26]}
+{"kind":"textbox","id":"sh/9s36hcrm","slide":6,"text":"Startup Logic: Models and Simulation Mode","textPreview":"Startup Logic: Models and Simulation Mode","textChars":41,"textLines":1,"bbox":[72,70,1050,60]}
+{"kind":"textbox","id":"sh/g7adsji5","slide":6,"text":"VOLT Educational Robot | 6/10","textPreview":"VOLT Educational Robot | 6/10","textChars":29,"textLines":1,"bbox":[72,670,1136,24]}
+{"kind":"shape","id":"sh/rmhk3q5o","slide":6,"bbox":[72,184,640,420]}
+{"kind":"shape","id":"sh/y1kre1w7","slide":6,"bbox":[72,184,640,42]}
+{"kind":"textbox","id":"sh/5o7qpg3e","slide":6,"text":"app.py - startup configuration","textPreview":"app.py - startup configuration","textChars":30,"textLines":1,"bbox":[94,202,596,22]}
+{"kind":"textbox","id":"sh/g3ex0nux","slide":6,"text":"if os.environ.get('ROBOT_PORT'):\n    ROBOT_PORT = os.environ['ROBOT_PORT']\nelif platform.system() == 'Windows':\n    ROBOT_PORT = 'COM4'\nelse:\n    ROBOT_PORT = None  # Simulation mode\n\nrobot = BluetoothRobot(port=ROBOT_PORT)\n\nMODEL_EN_PATH = os.path.join(BASE_DIR, 'vosk-model-en')\nMODEL_AR_PATH = os.path.join(BASE_DIR, 'vosk-model-ar')\n\nif os.path.exists(MODEL_EN_PATH):\n    vosk_model_en = Model(MODEL_EN_PATH)\nif os.path.exists(MODEL_AR_PATH):\n    vosk_model_ar = Model(MODEL_AR_PATH)","textPreview":"if os.environ.get('ROBOT_PORT'): |     ROBOT_PORT = os.environ['ROBOT_PORT'] | elif platform.system() == 'Windows': |     ROBOT_PORT = 'C...","textChars":487,"textLines":16,"bbox":[94,236,596,354]}
+{"kind":"shape","id":"sh/m94fu18j","slide":6,"bbox":[756,190,452,176]}
+{"kind":"shape","id":"sh/fu18jqh0","slide":6,"bbox":[756,190,10,176]}
+{"kind":"textbox","id":"sh/4fu18jqh","slide":6,"text":"Hardware-aware startup","textPreview":"Hardware-aware startup","textChars":22,"textLines":1,"bbox":[784,208,396,30]}
+{"kind":"textbox","id":"sh/x0nuxc3y","slide":6,"text":"The backend detects the robot port automatically. If no ESP32 port is available, the system switches into simulation mode so the software can still be tested.","textPreview":"The backend detects the robot port automatically. If no ESP32 port is available, the system switches into simulation mode so the software...","textChars":158,"textLines":1,"bbox":[784,248,396,104]}
+{"kind":"shape","id":"sh/qxs72x4n","slide":6,"bbox":[756,402,452,176]}
+{"kind":"shape","id":"sh/fil0rqd4","slide":6,"bbox":[756,402,10,176]}
+{"kind":"textbox","id":"sh/83itgfml","slide":6,"text":"Speech model loading","textPreview":"Speech model loading","textChars":20,"textLines":1,"bbox":[784,420,396,30]}
+{"kind":"textbox","id":"sh/xobm58z2","slide":6,"text":"The application checks for both English and Arabic Vosk models at startup. This allows the same backend to support multilingual voice commands.","textPreview":"The application checks for both English and Arabic Vosk models at startup. This allows the same backend to support multilingual voice com...","textChars":143,"textLines":1,"bbox":[784,460,396,104]}
+{"kind":"notes","id":"nt/rub3nn","slide":6,"text":""}
+{"kind":"slide","id":"sl/z7ofg7","slide":7,"title":"Data Layer","textShapes":9}
+{"kind":"shape","id":"sh/eloj2t83","slide":7,"bbox":[0,0,1280,160]}
+{"kind":"shape","id":"sh/lc7u54zi","slide":7,"bbox":[0,150,1280,10]}
+{"kind":"textbox","id":"sh/wra5gbq1","slide":7,"text":"Data Layer","textPreview":"Data Layer","textChars":10,"textLines":1,"bbox":[72,36,520,26]}
+{"kind":"textbox","id":"sh/7u54zido","slide":7,"text":"SQLite: Commands, Settings, and Locations","textPreview":"SQLite: Commands, Settings, and Locations","textChars":41,"textLines":1,"bbox":[72,70,1050,60]}
+{"kind":"textbox","id":"sh/ed8bat47","slide":7,"text":"VOLT Educational Robot | 7/10","textPreview":"VOLT Educational Robot | 7/10","textChars":29,"textLines":1,"bbox":[72,670,1136,24]}
+{"kind":"shape","id":"sh/l0rqd4vm","slide":7,"bbox":[72,184,640,420]}
+{"kind":"shape","id":"sh/wfyxobm5","slide":7,"bbox":[72,184,640,42]}
+{"kind":"textbox","id":"sh/7mp0bi9s","slide":7,"text":"app.py - database schema and query","textPreview":"app.py - database schema and query","textChars":34,"textLines":1,"bbox":[94,202,596,22]}
+{"kind":"textbox","id":"sh/e1w7mp0b","slide":7,"text":"conn = sqlite3.connect(DB_PATH)\ncursor = conn.cursor()\n\ncursor.execute('''CREATE TABLE IF NOT EXISTS windows_commands\n                  (id INTEGER PRIMARY KEY AUTOINCREMENT,\n                   question TEXT UNIQUE,\n                   answer TEXT)''')\n\ncursor.execute('''CREATE TABLE IF NOT EXISTS locations\n                  (id INTEGER PRIMARY KEY AUTOINCREMENT,\n                   name TEXT,\n                   description TEXT,\n                   password TEXT)''')\n\ncursor.execute('SELECT description FROM locations WHERE id = ?',\n               (room_id,))\nrow = cursor.fetchone()\ndesc = row[0] if row else \"Location not found\"","textPreview":"conn = sqlite3.connect(DB_PATH) | cursor = conn.cursor() |  | cursor.execute('''CREATE TABLE IF NOT EXISTS windows_commands |            ...","textChars":633,"textLines":18,"bbox":[94,236,596,354]}
+{"kind":"shape","id":"sh/0rqd4vmt","slide":7,"bbox":[756,184,452,420]}
+{"kind":"textbox","id":"sh/tcj6tova","slide":7,"text":"Why SQLite fits this project","textPreview":"Why SQLite fits this project","textChars":28,"textLines":1,"bbox":[792,222,380,34]}
+{"kind":"shape","id":"sh/il0rqd4v","slide":7,"bbox":[812,312,9,9]}
+{"kind":"textbox","id":"sh/b6xkf6dc","slide":7,"text":"It is lightweight and stored locally with the application.","textPreview":"It is lightweight and stored locally with the application.","textChars":58,"textLines":1,"bbox":[838,302,274,56]}
+{"kind":"shape","id":"sh/0je9cvix","slide":7,"bbox":[812,390,9,9]}
+{"kind":"textbox","id":"sh/t47y1kre","slide":7,"text":"It stores chatbot commands, voice settings, portal data, and robot locations.","textPreview":"It stores chatbot commands, voice settings, portal data, and robot locations.","textChars":77,"textLines":1,"bbox":[838,380,274,72]}
+{"kind":"shape","id":"sh/idonyd0z","slide":7,"bbox":[812,484,9,9]}
+{"kind":"textbox","id":"sh/byhgn29g","slide":7,"text":"Parameterized queries keep SQL values separated from query text.","textPreview":"Parameterized queries keep SQL values separated from query text.","textChars":64,"textLines":1,"bbox":[838,474,274,72]}
+{"kind":"notes","id":"nt/z7ofg7","slide":7,"text":""}
+{"kind":"slide","id":"sl/ak4dzm","slide":8,"title":"Speech Recognition","textShapes":10}
+{"kind":"shape","id":"sh/t83itgfm","slide":8,"bbox":[0,0,1280,160]}
+{"kind":"shape","id":"sh/mhk3q5o7","slide":8,"bbox":[0,150,1280,10]}
+{"kind":"textbox","id":"sh/b2hwfyxo","slide":8,"text":"Speech Recognition","textPreview":"Speech Recognition","textChars":18,"textLines":1,"bbox":[72,36,520,26]}
+{"kind":"textbox","id":"sh/4byhgn29","slide":8,"text":"Voice Pipeline: From Microphone to Text","textPreview":"Voice Pipeline: From Microphone to Text","textChars":39,"textLines":1,"bbox":[72,70,1050,60]}
+{"kind":"textbox","id":"sh/twra5gbq","slide":8,"text":"VOLT Educational Robot | 8/10","textPreview":"VOLT Educational Robot | 8/10","textChars":29,"textLines":1,"bbox":[72,670,1136,24]}
+{"kind":"shape","id":"sh/m58z25kb","slide":8,"bbox":[72,184,642,420]}
+{"kind":"shape","id":"sh/bq1oryts","slide":8,"bbox":[72,184,642,42]}
+{"kind":"textbox","id":"sh/47y1kre1","slide":8,"text":"app.py - audio capture and Vosk","textPreview":"app.py - audio capture and Vosk","textChars":31,"textLines":1,"bbox":[94,202,598,22]}
+{"kind":"textbox","id":"sh/tsvu9kni","slide":8,"text":"fs = 16000\nseconds = 1.8\nrecording = sd.rec(int(seconds * fs),\n                   samplerate=fs,\n                   channels=1,\n                   dtype='int16')\nsd.wait()\nwavfile.write(filename, fs, recording)\n\nwith open(filename, \"rb\") as f:\n    audio_data = f.read()\n    if selected_lang == 'ar' and vosk_model_ar:\n        rec = KaldiRecognizer(vosk_model_ar, fs)\n    else:\n        rec = KaldiRecognizer(vosk_model_en, fs)\n\n    rec.AcceptWaveform(audio_data)\n    text_clean = json.loads(rec.FinalResult()).get('text', '')","textPreview":"fs = 16000 | seconds = 1.8 | recording = sd.rec(int(seconds * fs), |                    samplerate=fs, |                    channels=1, |...","textChars":524,"textLines":18,"bbox":[94,236,598,354]}
+{"kind":"shape","id":"sh/90je9cvi","slide":8,"bbox":[758,184,450,420]}
+{"kind":"textbox","id":"sh/gfmlkjm1","slide":8,"text":"Processing stages","textPreview":"Processing stages","textChars":17,"textLines":1,"bbox":[794,222,378,34]}
+{"kind":"shape","id":"sh/rytsvu9k","slide":8,"bbox":[814,310,9,9]}
+{"kind":"textbox","id":"sh/yd0z6103","slide":8,"text":"Record short audio from the microphone.","textPreview":"Record short audio from the microphone.","textChars":39,"textLines":1,"bbox":[840,300,274,48]}
+{"kind":"shape","id":"sh/9s36hcrm","slide":8,"bbox":[814,378,9,9]}
+{"kind":"textbox","id":"sh/g7adsji5","slide":8,"text":"Save it as WAV so it can be processed reliably.","textPreview":"Save it as WAV so it can be processed reliably.","textChars":47,"textLines":1,"bbox":[840,368,274,56]}
+{"kind":"shape","id":"sh/rmhk3q5o","slide":8,"bbox":[814,454,9,9]}
+{"kind":"textbox","id":"sh/y1kre1w7","slide":8,"text":"Select the Arabic or English model based on user language.","textPreview":"Select the Arabic or English model based on user language.","textChars":58,"textLines":1,"bbox":[840,444,274,66]}
+{"kind":"shape","id":"sh/5o7qpg3e","slide":8,"bbox":[814,540,9,9]}
+{"kind":"textbox","id":"sh/g3ex0nux","slide":8,"text":"Convert the waveform into clean text for command matching.","textPreview":"Convert the waveform into clean text for command matching.","textChars":58,"textLines":1,"bbox":[840,530,274,58]}
+{"kind":"notes","id":"nt/ak4dzm","slide":8,"text":""}
+{"kind":"slide","id":"sl/n2fe1d","slide":9,"title":"Interaction Logic","textShapes":10}
+{"kind":"shape","id":"sh/ylc7u54z","slide":9,"bbox":[0,0,1280,160]}
+{"kind":"shape","id":"sh/9cvixcze","slide":9,"bbox":[0,150,1280,10]}
+{"kind":"textbox","id":"sh/gr2p8nqx","slide":9,"text":"Interaction Logic","textPreview":"Interaction Logic","textChars":17,"textLines":1,"bbox":[72,36,520,26]}
+{"kind":"textbox","id":"sh/nih4byhg","slide":9,"text":"Command Matching and Speech Response","textPreview":"Command Matching and Speech Response","textChars":36,"textLines":1,"bbox":[72,70,1050,60]}
+{"kind":"textbox","id":"sh/yxobm58z","slide":9,"text":"VOLT Educational Robot | 9/10","textPreview":"VOLT Educational Robot | 9/10","textChars":29,"textLines":1,"bbox":[72,670,1136,24]}
+{"kind":"shape","id":"sh/5o7qpg3e","slide":9,"bbox":[72,184,642,420]}
+{"kind":"shape","id":"sh/g3ex0nux","slide":9,"bbox":[72,184,642,42]}
+{"kind":"textbox","id":"sh/rmhk3q5o","slide":9,"text":"app.py - command matching and speech response","textPreview":"app.py - command matching and speech response","textChars":45,"textLines":1,"bbox":[94,202,598,22]}
+{"kind":"textbox","id":"sh/y1kre1w7","slide":9,"text":"response_text = \"Command not registered\"\n\nif text_clean:\n    cursor.execute('SELECT question, answer FROM windows_commands')\n    all_commands = cursor.fetchall()\n\n    for db_question, db_answer in all_commands:\n        q_clean = db_question.lower().strip()\n        if q_clean in text_clean or text_clean in q_clean:\n            response_text = db_answer\n            break\n\nhas_internet = check_internet()\nif has_internet:\n    python_speak_online_gtts(response_text, selected_lang)\nelse:\n    python_speak_pure_offline(response_text, selected_lang)","textPreview":"response_text = \"Command not registered\" |  | if text_clean: |     cursor.execute('SELECT question, answer FROM windows_commands') |     ...","textChars":546,"textLines":17,"bbox":[94,236,598,354]}
+{"kind":"shape","id":"sh/kjm1cfa9","slide":9,"bbox":[758,184,450,420]}
+{"kind":"textbox","id":"sh/94fu18jq","slide":9,"text":"Decision flow","textPreview":"Decision flow","textChars":13,"textLines":1,"bbox":[794,222,378,34]}
+{"kind":"shape","id":"sh/2hwfyxob","slide":9,"bbox":[814,310,9,9]}
+{"kind":"textbox","id":"sh/r2p8nqxs","slide":9,"text":"The recognized text is not answered directly.","textPreview":"The recognized text is not answered directly.","textChars":45,"textLines":1,"bbox":[840,300,274,56]}
+{"kind":"shape","id":"sh/gvy90je9","slide":9,"bbox":[814,388,9,9]}
+{"kind":"textbox","id":"sh/9gr2p8nq","slide":9,"text":"The backend searches stored command-answer pairs in SQLite.","textPreview":"The backend searches stored command-answer pairs in SQLite.","textChars":59,"textLines":1,"bbox":[840,378,274,66]}
+{"kind":"shape","id":"sh/2p8nqxs7","slide":9,"bbox":[814,476,9,9]}
+{"kind":"textbox","id":"sh/ra5gbq1o","slide":9,"text":"A matched answer becomes the robot response.","textPreview":"A matched answer becomes the robot response.","textChars":44,"textLines":1,"bbox":[840,466,274,54]}
+{"kind":"shape","id":"sh/kzupwb2h","slide":9,"bbox":[814,550,9,9]}
+{"kind":"textbox","id":"sh/9knih4by","slide":9,"text":"gTTS is used online; pyttsx3 is the offline backup.","textPreview":"gTTS is used online; pyttsx3 is the offline backup.","textChars":51,"textLines":1,"bbox":[840,540,274,54]}
+{"kind":"notes","id":"nt/n2fe1d","slide":9,"text":""}
+{"kind":"slide","id":"sl/itkxon","slide":10,"title":"Hardware Link","textShapes":10}
+{"kind":"shape","id":"sh/bq1oryts","slide":10,"bbox":[0,0,1280,160]}
+{"kind":"shape","id":"sh/4byhgn29","slide":10,"bbox":[0,150,1280,10]}
+{"kind":"textbox","id":"sh/twra5gbq","slide":10,"text":"Hardware Link","textPreview":"Hardware Link","textChars":13,"textLines":1,"bbox":[72,36,520,26]}
+{"kind":"textbox","id":"sh/mhk3q5o7","slide":10,"text":"ESP32 Handshake: Command and Status","textPreview":"ESP32 Handshake: Command and Status","textChars":35,"textLines":1,"bbox":[72,70,1050,60]}
+{"kind":"textbox","id":"sh/b2hwfyxo","slide":10,"text":"VOLT Educational Robot | 10/10","textPreview":"VOLT Educational Robot | 10/10","textChars":30,"textLines":1,"bbox":[72,670,1136,24]}
+{"kind":"shape","id":"sh/4nap4r65","slide":10,"bbox":[72,184,610,420]}
+{"kind":"shape","id":"sh/t83itgfm","slide":10,"bbox":[72,184,610,42]}
+{"kind":"textbox","id":"sh/mp0bi9s3","slide":10,"text":"app.py + ESP32 communication protocol","textPreview":"app.py + ESP32 communication protocol","textChars":37,"textLines":1,"bbox":[94,202,566,22]}
+{"kind":"textbox","id":"sh/bat47y1k","slide":10,"text":"def robot_task(room_id):\n    global is_robot_busy\n    is_robot_busy = True\n\n    robot.send(1)          # move to location\n    while is_robot_busy:\n        msg = robot.read()\n        if msg == \"2\":\n            break          # arrived\n\n    python_speak_pure_offline(desc, 'en')\n\n    robot.send(3)          # return home\n    while is_robot_busy:\n        msg = robot.read()\n        if msg == \"0\":\n            break          # returned\n\n# ESP32 replies: 2 = arrived, 0 = returned","textPreview":"def robot_task(room_id): |     global is_robot_busy |     is_robot_busy = True |  |     robot.send(1)          # move to location |     w...","textChars":475,"textLines":19,"bbox":[94,236,566,354]}
+{"kind":"shape","id":"sh/ji5snelo","slide":10,"bbox":[724,184,484,420]}
+{"kind":"textbox","id":"sh/uxc3ylc7","slide":10,"text":"Final technical takeaway","textPreview":"Final technical takeaway","textChars":24,"textLines":1,"bbox":[760,222,410,34]}
+{"kind":"shape","id":"sh/1kre1w7m","slide":10,"bbox":[782,310,9,9]}
+{"kind":"textbox","id":"sh/c3ylc7u5","slide":10,"text":"Python acts as the central control layer.","textPreview":"Python acts as the central control layer.","textChars":41,"textLines":1,"bbox":[808,300,304,50]}
+{"kind":"shape","id":"sh/j6tovaho","slide":10,"bbox":[782,380,9,9]}
+{"kind":"textbox","id":"sh/ulwval87","slide":10,"text":"Flask exposes that control through a web interface.","textPreview":"Flask exposes that control through a web interface.","textChars":51,"textLines":1,"bbox":[808,370,304,50]}
+{"kind":"shape","id":"sh/1cfa9w3m","slide":10,"bbox":[782,450,9,9]}
+{"kind":"textbox","id":"sh/crmhk3q5","slide":10,"text":"Vosk and TTS make the interaction voice-enabled.","textPreview":"Vosk and TTS make the interaction voice-enabled.","textChars":48,"textLines":1,"bbox":[808,440,304,50]}
+{"kind":"shape","id":"sh/j2t83itg","slide":10,"bbox":[782,520,9,9]}
+{"kind":"textbox","id":"sh/qh0fepkz","slide":10,"text":"SQLite stores the robot knowledge, and ESP32 executes physical movement.","textPreview":"SQLite stores the robot knowledge, and ESP32 executes physical movement.","textChars":72,"textLines":1,"bbox":[808,510,304,70]}
+{"kind":"notes","id":"nt/itkxon","slide":10,"text":""}

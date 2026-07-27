@@ -1,0 +1,24 @@
+#متطلبات تشغيل Flask للروبوت التعليمي (VOLT)
+#تنبيه: sounddevice بتحتاج مكتبة PortAudio على المستوى النظام:
+#  macOS:   brew install portaudio
+#  Debian:  sudo apt-get install portaudio19-dev
+
+Flask>=2.0
+faster-whisper
+# Optional local front-end stages. Faster-Whisper keeps its own VAD fallback.
+silero-vad
+deepfilternet
+sounddevice
+scipy
+pyttsx3
+pygame
+pyserial
+piper-tts
+python-dotenv
+rapidfuzz
+psutil
+pytest
+
+#اختياري: بيُستخدم فقط في مسار استيراد ملفات Excel من لوحة الأدمن (/portal-import-excel)
+pandas
+openpyxl
