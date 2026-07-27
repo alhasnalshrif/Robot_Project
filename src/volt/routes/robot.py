@@ -10,27 +10,6 @@ from ..repositories.robot_repository import RobotRepository
 def create_robot_blueprint(repository: RobotRepository, manager, transport, logger) -> Blueprint:
     robot = Blueprint('robot', __name__)
 
-    def execute_tool(tool_name, arguments, requested_by=None):
-        """Execute one validated, local robot command."""
-        if tool_name == 'move_robot':
-            location_id = arguments.get('location_id')
-            if not isinstance(location_id, int):
-                return {'status': 'error', 'message': 'location_id must be an integer.'}, 400
-            location = repository.get_location(location_id)
-            if not location:
-                return {'status': 'error', 'message': 'Location not found.'}, 404
-            started, task_or_error = manager.start_move(location_id, location['desc'], requested_by)
-        elif tool_name == 'return_robot':
-            started, task_or_error = manager.start_return(requested_by)
-        elif tool_name == 'stop_robot':
-            manager.cancel()
-            return {'status': 'success', 'message': 'Robot task cancelled.'}, 200
-        else:
-            return {'status': 'error', 'message': 'Unsupported robot tool.'}, 400
-        if not started:
-            return {'status': 'error', 'message': task_or_error}, 409
-        return {'status': 'success', 'message': 'Robot task started.', 'task_id': task_or_error}, 202
-
     @robot.route('/go-to-location/<int:room_id>', methods=['POST'])
     def go_to_location(room_id: int):
         location = repository.get_location(room_id)
@@ -40,12 +19,6 @@ def create_robot_blueprint(repository: RobotRepository, manager, transport, logg
         if not started:
             return jsonify({'status': 'error', 'message': task_or_error}), 409
         return jsonify({'status': 'success', 'message': 'Robot started moving...', 'task_id': task_or_error}), 202
-
-    @robot.route('/api/execute-robot-tool', methods=['POST'])
-    def execute_robot_tool_api():
-        data = request.get_json(silent=True) or {}
-        payload, status = execute_tool(data.get('tool'), data.get('arguments', {}), session.get('user_code'))
-        return jsonify(payload), status
 
     @robot.route('/get-locations-list')
     def get_locations_list():

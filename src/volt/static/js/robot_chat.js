@@ -20,14 +20,6 @@ function addMessage(role, text, pending = false) {
     message.scrollIntoView({behavior: 'smooth', block: 'end'}); return message;
 }
 function setBusy(busy) { sendButton.disabled = busy; micButton.disabled = busy; input.disabled = busy; }
-function confirmTool(toolRequest) {
-    if (!toolRequest || !['move_robot', 'return_robot', 'stop_robot'].includes(toolRequest.tool)) return;
-    const labels = {move_robot:'Move the robot to this location?', return_robot:'Return the robot home?', stop_robot:'Stop the current robot task?'};
-    if (!window.confirm(labels[toolRequest.tool])) return;
-    fetch('/api/execute-robot-tool', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(toolRequest)})
-        .then(response => response.json()).then(data => addMessage('assistant', `Robot: ${data.message}`))
-        .catch(() => addMessage('assistant', 'Robot command failed.'));
-}
 async function sendText(text) {
     const clean = text.trim(); if (!clean) return;
     addMessage('user', clean); input.value = ''; setBusy(true);
@@ -35,7 +27,7 @@ async function sendText(text) {
     try {
         const response = await fetch('/api/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({text:clean, lang:'auto'})});
         const data = await response.json(); if (!response.ok) throw new Error(data.message || 'Request failed');
-        typing.remove(); addMessage('assistant', data.robot_answered); confirmTool(data.suggested_tool);
+        typing.remove(); addMessage('assistant', data.robot_answered);
     } catch (error) { typing.remove(); addMessage('assistant', `Error: ${error.message}`); }
     finally { setBusy(false); input.focus(); }
 }
@@ -49,7 +41,7 @@ async function recordVoice() {
         voiceStatus.innerHTML = '<span></span> 🎤 Listening…';
         const response = await fetch('/trigger-local-record', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({lang:'auto'})});
         const data = await response.json(); if (!response.ok) throw new Error('Microphone request failed');
-        addMessage('user', data.user_said); addMessage('assistant', data.robot_answered); confirmTool(data.suggested_tool);
+        addMessage('user', data.user_said); addMessage('assistant', data.robot_answered);
     } catch (error) { addMessage('assistant', 'I could not hear the microphone. Check macOS microphone permission.'); }
     finally { recording = false; setBusy(false); micButton.classList.remove('listening'); voiceStatus.hidden = true; }
 }
@@ -70,6 +62,9 @@ async function refreshDashboard() {
         document.getElementById('dash-intent').textContent = data.intent || data.phase || '—';
         document.getElementById('dash-cpu').textContent = data.cpu_usage == null ? '—' : `${data.cpu_usage}%`;
         document.getElementById('dash-ram').textContent = data.ram_usage == null ? '—' : `${data.ram_usage}%`;
+        const perf = data.performance || {};
+        document.getElementById('dash-stt').textContent = perf.stt ? `${perf.stt.average_ms}ms` : '—';
+        document.getElementById('dash-plan').textContent = perf.planning ? `${perf.planning.average_ms}ms` : '—';
     } catch (_) {}
 }
 async function loadHistory() { try { const messages = await (await fetch('/api/chat-history')).json(); messages.forEach(message => addMessage(message.role === 'user' ? 'user' : 'assistant', message.message)); } catch (_) {} }

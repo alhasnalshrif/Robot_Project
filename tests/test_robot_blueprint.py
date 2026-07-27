@@ -49,6 +49,5 @@ def test_robot_blueprint_preserves_local_api_contract(tmp_path):
     location_id = created.get_json()['id']
     assert created.status_code == 200
     assert client.post(f'/go-to-location/{location_id}').status_code == 202
-    assert client.post('/api/execute-robot-tool', json={'tool': 'unknown', 'arguments': {}}).status_code == 400
     assert client.get('/api/connection-status').get_json()['connected'] is True
     assert client.get('/api/robot/status').get_json()['state'] == 'idle'

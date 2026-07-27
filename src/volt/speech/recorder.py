@@ -1,8 +1,4 @@
-"""Responsive microphone recording with local VAD-ready capture.
-
-Silero VAD is selected in the recognizer when installed; the inexpensive RMS
-gate below remains a dependable offline fallback for constrained CPUs.
-"""
+"""Responsive microphone capture with a lightweight local silence gate."""
 
 from __future__ import annotations
 

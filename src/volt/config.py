@@ -20,6 +20,7 @@ class Settings:
     server_port: int = int(os.getenv("PORT", "8080"))
     robot_db_path: str = str(PROJECT_ROOT / os.getenv("ROBOT_DB_PATH", "data/robot_config.db"))
     portal_db_path: str = str(PROJECT_ROOT / os.getenv("PORTAL_DB_PATH", "data/portal.db"))
+    knowledge_db_path: str = str(PROJECT_ROOT / os.getenv("KNOWLEDGE_DB_PATH", "data/knowledge.db"))
     whisper_model: str = os.getenv("WHISPER_MODEL", "small")
     whisper_cpu_threads: int = int(os.getenv("WHISPER_CPU_THREADS", "4"))
     enable_noise_reduction: bool = os.getenv("ENABLE_NOISE_REDUCTION", "true").lower() in {"1", "true", "yes"}

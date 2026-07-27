@@ -13,6 +13,7 @@ from flask import Flask, render_template
 from .routes.chat import create_chat_blueprint
 from .routes.portal import create_portal_blueprint
 from .routes.robot import create_robot_blueprint
+from .routes.knowledge import create_knowledge_blueprint
 
 
 def create_app(settings, components: dict, config_override: dict | None = None) -> Flask:
@@ -34,6 +35,10 @@ def create_app(settings, components: dict, config_override: dict | None = None) 
     app.register_blueprint(create_robot_blueprint(
         repository, components['robot_manager'], components['transport'], components['logger']
     ))
+    if components.get('knowledge_store') and components.get('event_bus'):
+        app.register_blueprint(create_knowledge_blueprint(
+            components['knowledge_store'], components['knowledge_upload_dir'], components['event_bus']
+        ))
     app.register_blueprint(create_chat_blueprint(
         repository,
         components.get('speech_recognizer'),
@@ -46,6 +51,11 @@ def create_app(settings, components: dict, config_override: dict | None = None) 
         components['qwen_client'],
         components['logger'],
         components.get('robot_manager'),
+        components.get('tool_registry'),
+        components.get('tool_planner'),
+        components.get('event_bus'),
+        components.get('knowledge_store'),
+        components.get('performance_metrics'),
     ))
 
     @app.route('/')
@@ -59,5 +69,9 @@ def create_app(settings, components: dict, config_override: dict | None = None) 
     @app.route('/navigation')
     def navigation_page():
         return render_template('robot_navigation.html')
+
+    @app.route('/debug')
+    def debug_page():
+        return render_template('debug.html')
 
     return app

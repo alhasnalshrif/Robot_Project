@@ -9,6 +9,7 @@ data/*.db-*
 *.db-journal
 local_pure_voice.wav
 runtime/audio/
+runtime/knowledge_uploads/
 src/volt/static/uploads/*
 !src/volt/static/uploads/.gitkeep
 assets/models/

@@ -10,13 +10,19 @@ from .application import create_app
 from .database import initialize_databases
 from .ai.language import detect_language
 from .ai.qwen import QwenClient
-from .ai.tools import parse_tool_request
+from .ai.prompt_builder import PromptBuilder
+from .ai.tool_registry import Tool, ToolRegistry
+from .ai.planner import ToolPlanner
+from .core.events import EventBus
+from .core.metrics import PerformanceMetrics
+from .knowledge.store import KnowledgeStore
 from .robot.manager import RobotManager
 from .speech.piper_tts import LocalTTS
 from .speech.recorder import record_to_temp_wav
 from .speech.stt import FasterWhisperSTT, transcribe_wav
 from .repositories.robot_repository import RobotRepository
 from .repositories.portal_repository import PortalRepository
+from .services.intent_service import IntentEngine
 
 # منفذ السيريال للروبوت/ESP32.
 # - على ويندوز: الافتراضي 'COM4' (السلوك الأصلي).
@@ -48,6 +54,13 @@ DB_PATH = settings.robot_db_path
 PORTAL_DB_PATH = settings.portal_db_path
 robot_repository = RobotRepository(DB_PATH)
 portal_repository = PortalRepository(PORTAL_DB_PATH)
+knowledge_store = KnowledgeStore(settings.knowledge_db_path)
+knowledge_store.ensure_schema()
+event_bus = EventBus()
+performance_metrics = PerformanceMetrics()
+tool_registry = ToolRegistry()
+tool_planner = ToolPlanner(IntentEngine())
+prompt_builder = PromptBuilder()
 
 log_dir = BASE_DIR / 'runtime' / 'logs'
 log_dir.mkdir(exist_ok=True)
@@ -87,7 +100,7 @@ def python_speak_pure_offline(text, lang):
 
 
 def ask_qwen_fallback(text, language):
-    """Optional answer-only fallback; tool proposals are returned, never executed here."""
+    """Optional answer-only fallback; local tools are planned independently."""
     if not qwen_client.configured:
         return None, None, language
     detected_language = detect_language(text, language)
@@ -100,13 +113,11 @@ def ask_qwen_fallback(text, language):
         announcements = portal_repository.active_announcements()
         announcements_context = '\n'.join(f"- {announcement['content']}" for announcement in announcements[:10])
         history_context = get_recent_chat_context()
-        system_prompt += (
-            "\nAvailable robot locations (use the exact id for move_robot):\n"
-            f"{locations_context or '- No locations registered.'}\n"
-            "Current department announcements:\n"
-            f"{announcements_context or '- No active announcements.'}\n"
-            "For a move request use only move_robot with {\"location_id\": integer}.\n"
-            f"Recent conversation:\n{history_context}"
+        system_prompt = prompt_builder.build(
+            system_prompt + "\nAvailable robot locations:\n" + (locations_context or '- none') +
+            "\nCurrent announcements:\n" + (announcements_context or '- none'),
+            robot_state=robot_manager.status(), user_role=session.get('user_role'), history=history_context,
+            tools=tool_registry.describe(), knowledge=knowledge_store.search(text, 4),
         )
         response = qwen_client.complete(system_prompt, text)
     except OSError:
@@ -116,10 +127,7 @@ def ask_qwen_fallback(text, language):
     if not response:
         log_ai_call('qwen', qwen_client.model, duration_ms, False)
         return None, None, detected_language
-    tool_request = parse_tool_request(response)
-    log_ai_call('qwen', qwen_client.model, duration_ms, True, tool_request.name if tool_request else None)
-    if tool_request:
-        return tool_request.message, {'tool': tool_request.name, 'arguments': tool_request.arguments}, detected_language
+    log_ai_call('qwen', qwen_client.model, duration_ms, True)
     return response, None, detected_language
 
 
@@ -128,6 +136,10 @@ initialize_databases(robot_repository, portal_repository)
 
 def log_robot_event(task, event):
     robot_repository.log_robot_event(task, event)
+    event_bus.publish('robot.state_changed', task={
+        'id': task.id, 'location_id': task.location_id, 'state': task.state.value,
+        'description': task.description, 'error': task.error,
+    }, event=event)
 
 
 def current_chat_session_id():
@@ -157,6 +169,48 @@ robot_manager = RobotManager(
     event_callback=log_robot_event,
     auto_return=settings.robot_auto_return,
 )
+
+
+def register_tools():
+    def move(arguments):
+        location_id = arguments.get('location_id')
+        location = robot_repository.get_location(location_id) if isinstance(location_id, int) else None
+        if not location:
+            return {'ok': False, 'message': 'Unknown or unsafe destination.'}
+        language = arguments.get('language', 'en')
+        arrival = (f'تم الوصول إلى {location["name"]}. هل تريد أن أنتظر هنا أم أعود إلى نقطة البداية؟'
+                   if language == 'ar' else f'Arrived at {location["name"]}. Would you like me to wait here or return home?')
+        started, result = robot_manager.start_move(location_id, arrival, 'planner', language)
+        return {'ok': started, 'message': (f'بدأت الحركة إلى {location["name"]}.' if language == 'ar' else f'Starting movement to {location["name"]}.') if started else result,
+                'task_id': result if started else None}
+
+    def return_home(arguments):
+        started, result = robot_manager.start_return('planner')
+        return {'ok': started, 'message': 'بدأ الروبوت العودة إلى نقطة البداية.' if started else result}
+
+    def stop(arguments):
+        robot_manager.cancel()
+        return {'ok': True, 'message': 'تم إيقاف الروبوت.'}
+
+    def announcements(arguments):
+        items = portal_repository.active_announcements()[:3]
+        text = ' '.join(item['content'] for item in items) or 'لا توجد إعلانات نشطة.'
+        return {'ok': True, 'message': text, 'data': items}
+
+    def search_knowledge(arguments):
+        matches = knowledge_store.search(str(arguments.get('query', '')), 5)
+        if not matches:
+            return {'ok': True, 'message': 'لا توجد معرفة محلية مطابقة.', 'data': []}
+        return {'ok': True, 'message': ' '.join(item['text'][:280] for item in matches), 'data': matches}
+
+    tool_registry.register(Tool('move_robot', 'Navigate safely to a known location', {'location_id': 'integer'}, move))
+    tool_registry.register(Tool('return_robot', 'Return the robot to home', {}, return_home))
+    tool_registry.register(Tool('stop_robot', 'Stop the active robot task', {}, stop))
+    tool_registry.register(Tool('get_announcements', 'Read current department announcements', {}, announcements))
+    tool_registry.register(Tool('search_knowledge', 'Search local campus documents using hybrid BM25 retrieval', {'query': 'string'}, search_knowledge))
+
+
+register_tools()
 if not settings.secret_key:
     logger.warning('SECRET_KEY is not configured. Sessions reset on restart.')
 
@@ -179,6 +233,12 @@ app = create_app(settings, {
     'log_chat': log_chat_message,
     'current_session_id': current_chat_session_id,
     'qwen_client': qwen_client,
+    'tool_registry': tool_registry,
+    'tool_planner': tool_planner,
+    'event_bus': event_bus,
+    'performance_metrics': performance_metrics,
+    'knowledge_store': knowledge_store,
+    'knowledge_upload_dir': BASE_DIR / 'runtime' / 'knowledge_uploads',
 })
 
 
